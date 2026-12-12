@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Physics-guided spatio-spectral priors for robust underwater object detection through canonical latent representations."
+    />
+    <title>PhysFlowNet · ECCV 2026 · Xueting Liu</title>
+    <link rel="icon" href="./assets/avatar/face-still.webp" type="image/webp" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/project.css" />
+    <script defer src="./assets/js/project.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap bar">
+        <a class="brand" href="./index.html#publications">
+          <svg class="signature" viewBox="0 0 115 74" aria-hidden="true" fill="currentColor">
+            <path d="M9 10 31 7l6 15L53 4l22-2-32 32 10 24-21 4-5-17L11 64 0 60l22-27Z" />
+            <path d="m75 11 17-2-25 36 28-6-13 17-40 5Z" />
+            <path
+              fill="var(--red)"
+              d="m84 26 12-10-1-12 7 7L115 1l-6 14 6 8-12-1-8 13 1-13ZM1 72l55-11 39-4z"
+            />
+          </svg>
+          <span data-zh="← 返回科研成果">← Publications</span>
+        </a>
+        <div class="tools">
+          <button id="lang" aria-label="Switch to Chinese">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.75" />
+              <ellipse cx="12" cy="12" rx="4.6" ry="9.75" />
+              <path d="M2.25 12h19.5" />
+            </svg>
+            <span>中文</span>
+          </button>
+          <button id="theme" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
+            <svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.8" />
+              <path fill="currentColor" stroke="none" d="M12 2.2a9.8 9.8 0 0 0 0 19.6Z" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <article class="physflownet">
+        <div class="splash">
+          <div class="wrap">
+            <div>
+              <p class="venue">
+                ECCV 2026 <span> / </span> <span data-zh="水下视觉">Underwater vision</span>
+              </p>
+              <h1 lang="en">
+                <span>PhysFlowNet:</span> Learning Canonical Latent Manifolds via Spatio-Spectral Physics
+                Priors for Underwater Object Detection
+              </h1>
+              <p class="authors">
+                <strong>Xueting Liu</strong>, Haoyu Ji, Wenze Huang, Zhihao Yang, Yu Gao, Weihong Ren,
+                Zhiyong Wang, Honghai Liu
+              </p>
+              <p class="summary" data-zh="通过时空谱物理先验与规范潜在表征提升水下目标检测的鲁棒性。">
+                Physics-guided spatio-spectral priors for robust underwater object detection through
+                canonical latent representations.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn primary"
+                  href="https://doi.org/10.1007/978-3-032-37038-9_35"
+                  target="_blank"
+                  rel="noopener"
+                  data-zh="出版页面 ↗"
+                  >Publisher ↗</a
+                >
+                <a class="btn" href="#citation" data-zh="引用 ↓">Cite ↓</a>
+              </div>
+            </div>
+            <div class="print" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="wrap content">
+          <figure>
+            <svg
+              viewBox="0 0 520 236"
+              role="img"
+              aria-label="Illustrative geometric manifold and point trajectories"
+              data-label-zh="几何流形与点轨迹的示意图"
+            >
+              <defs>
+                <linearGradient id="pbg" x2="1" y2="1">
+                  <stop stop-color="#f9f9fb" />
+                  <stop offset="1" stop-color="#ececf0" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="236" fill="url(#pbg)" />
+              <g id="manifold" fill="none"></g>
+              <g fill="#18181b" font-family="monospace" font-size="10">
+                <text x="24" y="25" data-zh="物理先验引导的表征">PHYSICS-GUIDED REPRESENTATION</text>
+                <text x="24" y="220" data-zh="潜在几何结构 / 概念示意">LATENT GEOMETRY / CONCEPT</text>
+              </g>
+            </svg>
+            <figcaption data-zh="概念示意图 · 几何流形与点轨迹">
+              Concept illustration · Geometric manifold and point trajectories
+            </figcaption>
+          </figure>
+
+          <section id="citation">
+            <h2 data-zh="引用">Citation</h2>
+            <p class="record" data-zh="ECCV 2026 论文集，第 LXXVI 分册，第 613–631 页。">
+              ECCV 2026, Part LXXVI, pp. 613–631.
+            </p>
+            <div class="citation-bar">
+              <span>BibTeX</span>
+              <button id="copy" data-zh="复制 BibTeX" aria-live="polite">Copy BibTeX</button>
+            </div>
+            <pre id="bib" lang="en">
+@inproceedings{Liu2026PhysFlowNet,
+  author = {Liu, Xueting and Ji, Haoyu and Huang, Wenze and Yang, Zhihao and Gao, Yu and Ren, Weihong and Wang, Zhiyong and Liu, Honghai},
+  title = {PhysFlowNet: Learning Canonical Latent Manifolds via Spatio-Spectral Physics Priors for Underwater Object Detection},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year = {2026},
+  pages = {613--631},
+  doi = {10.1007/978-3-032-37038-9_35}
+}</pre
+            >
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Xueting Liu</span>
+        <a href="./index.html#publications" data-zh="← 返回科研成果">← Back to publications</a>
+      </div>
+    </footer>
+  </body>
+</html>

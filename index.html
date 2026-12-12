@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Xueting Liu · Computer Vision Research</title>
+    <meta
+      name="description"
+      content="Xueting Liu, Ph.D. researcher at Harbin Institute of Technology, Shenzhen. Research on human motion, computer vision and multimodal learning."
+    />
+    <link rel="icon" href="assets/avatar/face-still.webp" type="image/webp" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script defer src="assets/js/site.js"></script>
+    <script defer src="assets/js/motion.js"></script>
+  </head>
+  <body id="home">
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m10 8.7 5.3 3.3-5.3 3.3Z" fill="currentColor" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#about" data-zh="跳到正文">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" aria-label="Xueting Liu"
+          ><svg class="signature" viewBox="0 0 115 74" aria-hidden="true" fill="currentColor">
+            <path d="M9 10 31 7l6 15L53 4l22-2-32 32 10 24-21 4-5-17L11 64 0 60l22-27Z" />
+            <path d="m75 11 17-2-25 36 28-6-13 17-40 5Z" />
+            <path
+              fill="var(--red)"
+              d="m84 26 12-10-1-12 7 7L115 1l-6 14 6 8-12-1-8 13 1-13ZM1 72l55-11 39-4z"
+            /></svg
+        ></a>
+        <nav id="menu" aria-label="Navigation" data-label-zh="导航">
+          <a href="#home" aria-current="location" data-zh="关于我">About</a>
+          <a href="#research" data-zh="研究方向">Research</a>
+          <a href="#publications" data-zh="论文">Publications</a>
+          <a href="#journey" data-zh="经历">Journey</a>
+          <a href="#assistant" data-zh="问问包包">Ask Baobao</a>
+        </nav>
+        <div class="tools">
+          <button id="lang" aria-label="Switch to Chinese">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.75" />
+              <ellipse cx="12" cy="12" rx="4.6" ry="9.75" />
+              <path d="M2.25 12h19.5" />
+            </svg>
+            <span>中文</span>
+          </button>
+          <button id="theme" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
+            <svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.8" />
+              <path fill="currentColor" stroke="none" d="M12 2.2a9.8 9.8 0 0 0 0 19.6Z" />
+            </svg>
+          </button>
+          <button
+            id="menu-toggle"
+            aria-label="Menu"
+            data-label-zh="菜单"
+            aria-controls="menu"
+            aria-expanded="false"
+          >
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 8h20M2 16h20" /></svg
+            ><svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-x" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="about" class="hero" aria-labelledby="name" tabindex="-1">
+        <div class="wrap stage">
+          <div class="hero-copy">
+            <p class="kicker"><i></i><span data-zh="生物医学工程博士研究生">Ph.D. Researcher</span></p>
+            <h1 id="name" lang="en">
+              Xueting <span>Liu<span class="star"></span></span>
+            </h1>
+            <div class="bio">
+              <p class="role">
+                <span data-zh="哈尔滨工业大学（深圳）">Biomedical Engineering</span
+                ><span data-zh="">Harbin Institute of Technology, Shenzhen</span>
+              </p>
+              <p
+                data-zh="我研究计算机如何理解人体运动，从关节的细微变化中判断一个动作何时结束，下一个动作何时开始。"
+              >
+                I study how computers understand human motion, from the way our joints move to the moment
+                one action becomes another.
+              </p>
+            </div>
+            <div class="actions">
+              <a class="btn primary" href="#publications"
+                ><span data-zh="浏览论文">Publications</span
+                ><svg class="icon" aria-hidden="true" width="17" height="17"><use href="#i-down" /></svg
+              ></a>
+              <a
+                class="orcid"
+                href="https://orcid.org/0009-0008-8781-2306"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="12" />
+                  <g fill="var(--black)">
+                    <circle cx="6.8" cy="6" r="1.1" />
+                    <path
+                      d="M6 8.3h1.6V18H6zM10 8.3h4a4.85 4.85 0 0 1 0 9.7h-4zm1.6 1.5v6.7H14a3.35 3.35 0 1 0 0-6.7z"
+                      fill-rule="evenodd"
+                    />
+                  </g>
+                </svg>
+                ORCID
+                <svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="impact" aria-hidden="true">
+              <svg viewBox="0 0 900 700" preserveAspectRatio="none" width="100%" height="100%">
+                <defs>
+                  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="2.25" />
+                    <circle cx="9" cy="9" r="2.25" />
+                  </pattern>
+                  <linearGradient id="fade" x2=".68" y2=".33">
+                    <stop stop-color="white" />
+                    <stop offset="1" />
+                  </linearGradient>
+                  <mask id="dotmask"><path fill="url(#fade)" d="M70 0H900V700H70z" /></mask>
+                </defs>
+                <path fill="#fff" d="M314 0 135 238l76-28L0 537l115-88L19 700h881V0Z" />
+                <path fill="var(--red)" d="M330 0 151 230l85-41L21 512l99-86-88 274h868V0Z" />
+                <path
+                  mask="url(#dotmask)"
+                  fill="url(#dots)"
+                  opacity=".65"
+                  d="M343 0 156 248l107-60L67 478l80-68-95 290h850V0Z"
+                />
+                <path
+                  fill="var(--black)"
+                  d="M411 0 243 141 370 0ZM604 0 314 150 536 0Zm296 54L539 254 900 180v35L525 356l375-67v83L464 444l436-25v101L382 507l518 79v114H614l-280-163 155 163H126l133-195L70 700H25l178-311-98 65 154-207L66 407l209-231-91 32L380 0H900Z"
+                />
+                <path
+                  fill="var(--red)"
+                  d="M900 0 527 210 842 0zM900 114 640 242l260-87zm0 120L628 355l272-69zm0 125L706 401l194-24zm0 120-258-48 258 22zM448 700 346 556l156 144zM743 700 382 500l518 199Z"
+                />
+                <path
+                  fill="#fff"
+                  d="M900 70 597 245l303-120zm0 162L656 342l244-80zm0 171-287 10 287 20zm0 228L653 526l247 59zM282 700l27-187 27 187zM79 587l99-146L28 700h24l87-155zM299 106l86-106h48zM462 0 301 128 492 0z"
+                />
+                <path
+                  fill="var(--red)"
+                  d="M901 3 454 210l56-65-286 86L335 0h41l-53 88L575 0zm0 526-173-46 173 14zm0 148-286-91 263 119h22zM48 700l224-267L114 700z"
+                />
+                <path
+                  opacity=".8"
+                  fill="url(#dots)"
+                  d="M140 272 368 25l89-12-137 175zM900 535v152L616 531zM732 0h169v34L667 104z"
+                />
+              </svg>
+            </div>
+            <a
+              href="#assistant"
+              class="baobao"
+              aria-label="Ask Baobao about my research"
+              data-label-zh="问包包关于我的研究"
+            >
+              <img
+                src="assets/images/baobao.webp"
+                fetchpriority="high"
+                width="1254"
+                height="1254"
+                alt="Baobao, my white lop-eared rabbit"
+                data-alt-zh="我的小垂耳兔包包"
+              />
+              <span class="shout"
+                ><span
+                  ><span data-zh="问问包包">Ask Baobao!</span
+                  ><svg class="icon" aria-hidden="true" width="19" height="19">
+                    <use href="#i-out" /></svg></span
+              ></span>
+            </a>
+            <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="research">
+        <div class="head">
+          <i class="slashes" aria-hidden="true"></i>
+          <h2 data-zh="研究方向">Research interests</h2>
+          <span class="rule"></span>
+          <button id="show-motion" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-play" /></svg
+            ><span data-zh="动作演示">Motion demo</span>
+          </button>
+        </div>
+        <div class="disciplines">
+          <article>
+            <svg class="sketch" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 90 90">
+              <path d="M11 40h23m-33 9h23M12 58h12M8 69h8" stroke-width="3" />
+              <path
+                d="m46 31-11-3-11 10m21-8 14 14 13-9M46 31 31 54l14 9-10 18M31 54 19 74 3 83"
+                stroke-width="6"
+                stroke-linejoin="bevel"
+              />
+              <g fill="var(--red)" stroke-width="2">
+                <circle cx="31" cy="54" r="5" />
+                <circle cx="45" cy="63" r="4" />
+                <circle cx="59" cy="44" r="4" />
+                <circle cx="46" cy="31" r="5" />
+              </g>
+              <path d="m48 13 7-4 8 2 1 9-8 7-8-2Z" fill="currentColor" />
+            </svg>
+            <div>
+              <h3 data-zh="人体动作理解">Human motion</h3>
+              <p data-zh="跟踪关节随时间的变化，在连续动作中找出分界。">
+                Tracking joint positions to find boundaries between actions in long sequences.
+              </p>
+            </div>
+          </article>
+          <article>
+            <svg class="sketch" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 90 90">
+              <path
+                d="M5 35c22-59 44 59 66 0M8 39c22-59 44 59 66 0M11 43c22-59 44 59 66 0M13 49c22-59 44 59 66 0M16 57c22-59 44 59 66 0M19 65c22-59 44 59 66 0M5 35q7 7 14 30M13 22q7 7 14 30M22 17q7 7 14 30M30 22q7 7 14 30M38 35q7 7 14 30M46 48q7 7 14 30M55 53q7 7 14 30M63 48q7 7 14 30M71 35q7 7 14 30"
+                stroke-width="1.9"
+              />
+              <path d="M6 70 34 41 56 52 81 19" stroke="var(--paper)" stroke-width="7" />
+              <path d="M6 70 34 41 56 52 81 19" stroke="var(--red)" stroke-width="3.5" />
+              <g fill="var(--red)" stroke="none">
+                <circle cx="34" cy="41" r="5" />
+                <circle cx="56" cy="52" r="5" />
+                <circle cx="81" cy="19" r="5" />
+              </g>
+            </svg>
+            <div>
+              <h3 data-zh="结构化视觉表征">Visual representation</h3>
+              <p data-zh="借助几何、频率和物理规律，在复杂环境下识别物体。">
+                Using geometry, frequency and physics to recognize objects in challenging conditions.
+              </p>
+            </div>
+          </article>
+          <article>
+            <svg class="sketch" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 90 90">
+              <path d="M2 44Q46-5 87 36 49 84 2 44Z" stroke-width="4" />
+              <circle cx="44" cy="40" r="19" stroke-width="3" />
+              <circle cx="44" cy="40" r="12" fill="currentColor" />
+              <circle cx="50" cy="34" r="5" stroke="none" fill="var(--paper)" />
+              <path
+                d="M25 68v6m6-9v12m6-11v16m6-13v8m6-12v21m6-22v16m6-13v6m6-10v6"
+                stroke="var(--red)"
+                stroke-width="3"
+              />
+              <path d="m20 20-8-8m23 4L31 3m19 12 4-12m11 13 9-8" stroke-width="3" />
+            </svg>
+            <div>
+              <h3 data-zh="多模态学习">Multimodal learning</h3>
+              <p data-zh="将视觉和其他信号结合起来，理解人的行为与互动。">
+                Combining visual cues with other signals to understand how people interact.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" id="publications">
+        <div class="head">
+          <i class="slashes" aria-hidden="true"></i>
+          <h2 data-zh="代表性论文">Selected publications</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="filters">
+          <div role="group" aria-label="Filter by topic" data-label-zh="按方向筛选">
+            <button aria-pressed="true" data-filter="all" data-zh="全部">All</button>
+            <button aria-pressed="false" data-filter="vision" data-zh="视觉感知">
+              Visual perception
+            </button>
+            <button aria-pressed="false" data-filter="motion" data-zh="动作理解">Human motion</button>
+          </div>
+          <label class="search"
+            ><svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-search" /></svg
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search papers"
+              aria-label="Search papers"
+              data-label-zh="搜索论文"
+          /></label>
+        </div>
+        <div class="papers">
+          <article
+            class="paper"
+            data-category="vision"
+            data-keywords="水下 目标检测 物理 表征 physflownet eccv 2026 underwater object detection physics spatio spectral manifold"
+          >
+            <a
+              href="physflownet.html"
+              aria-label="PhysFlowNet"
+              class="cover vision"
+              tabindex="-1"
+              aria-hidden="true"
+            ></a>
+            <div class="paperbody">
+              <p class="venue">ECCV 2026 <span data-zh="水下视觉">Underwater vision</span></p>
+              <h3 lang="en">
+                <a href="physflownet.html"
+                  >PhysFlowNet: Learning Canonical Latent Manifolds via Spatio-Spectral Physics Priors
+                  for Underwater Object Detection</a
+                >
+              </h3>
+              <p class="authors">
+                <strong>Xueting Liu</strong>, Haoyu Ji, Wenze Huang, Zhihao Yang, Yu Gao, Weihong Ren,
+                Zhiyong Wang, Honghai Liu
+              </p>
+              <div class="paperlinks">
+                <a href="physflownet.html" class="project-link"
+                  ><span data-zh="项目主页">Project page</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15">
+                    <use href="#i-next" /></svg
+                ></a>
+                <a href="https://doi.org/10.1007/978-3-032-37038-9_35" rel="noopener" target="_blank"
+                  ><span data-zh="出版页面">Publisher</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+
+                <button data-details="phys" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            class="paper"
+            data-category="motion"
+            data-keywords="骨架 频域 人体 动作 分割 spectral scalpel cvpr 2026 skeleton action segmentation frequency"
+          >
+            <a
+              href="spectral-scalpel.html"
+              aria-label="Spectral Scalpel"
+              class="cover motion"
+              tabindex="-1"
+              aria-hidden="true"
+            ></a>
+            <div class="paperbody">
+              <p class="venue">CVPR 2026 <span data-zh="动作分割">Action segmentation</span></p>
+              <h3 lang="en">
+                <a href="spectral-scalpel.html"
+                  >Spectral Scalpel: Amplifying Adjacent Action Discrepancy via Frequency-Selective
+                  Filtering for Skeleton-Based Action Segmentation</a
+                >
+              </h3>
+              <p class="authors">
+                Haoyu Ji, Bowen Chen, Zhihao Yang, Wenze Huang, Yu Gao, <strong>Xueting Liu</strong>,
+                Weihong Ren, Zhiyong Wang, Honghai Liu
+              </p>
+              <div class="paperlinks">
+                <a href="spectral-scalpel.html" class="project-link"
+                  ><span data-zh="项目主页">Project page</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15">
+                    <use href="#i-next" /></svg
+                ></a>
+                <a
+                  href="https://openaccess.thecvf.com/content/CVPR2026/html/Ji_Spectral_Scalpel_Amplifying_Adjacent_Action_Discrepancy_via_Frequency-Selective_Filtering_for_CVPR_2026_paper.html"
+                  rel="noopener"
+                  target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a href="https://github.com/HaoyuJi/SpecScalpel" rel="noopener" target="_blank"
+                  ><span data-zh="代码">Code</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="spectral" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p id="empty" hidden data-zh="没有匹配的论文。">No matching papers.</p>
+      </section>
+      <section class="wrap block" id="journey">
+        <div class="head">
+          <i class="slashes" aria-hidden="true"></i>
+          <h2 data-zh="学术经历">Academic journey</h2>
+          <span class="rule"></span>
+        </div>
+        <div class="timeline">
+          <div>
+            <h3 class="minihead" data-zh="教育经历">Education</h3>
+            <div class="event">
+              <time data-zh="2026 至今">2026 – now</time>
+              <div>
+                <strong data-zh="哈尔滨工业大学（深圳）">
+                  Harbin Institute of Technology, Shenzhen
+                </strong>
+                <p data-zh="博士 · 生物医学工程">Ph.D. · Biomedical Engineering</p>
+              </div>
+            </div>
+            <div class="event">
+              <time>2026</time>
+              <div>
+                <strong data-zh="南方科技大学"> Southern University of Science and Technology </strong>
+                <p data-zh="硕士 · 电子科学与技术">M.E. · Electronic Science and Technology</p>
+              </div>
+            </div>
+            <div class="event">
+              <time>2023</time>
+              <div>
+                <strong data-zh="中国海洋大学"> Ocean University of China </strong>
+                <p data-zh="本科 · 机械设计制造及其自动化">
+                  B.E. · Mechanical Design, Manufacturing and Automation
+                </p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="minihead" data-zh="科研动态">Research milestones</h3>
+            <div class="event">
+              <time>2026</time>
+              <div>
+                <strong>ECCV · PhysFlowNet</strong>
+                <p data-zh="水下目标检测方向第一作者论文。">
+                  First author, underwater object detection.
+                </p>
+              </div>
+            </div>
+            <div class="event">
+              <time>2026</time>
+              <div>
+                <strong>CVPR · Spectral Scalpel</strong>
+                <p data-zh="基于骨架的时序动作分割方向合作论文。">
+                  Co-author, skeleton-based action segmentation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="assistant">
+        <div class="wrap exchange">
+          <div class="mascot">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar/guide-still.webp" />
+              <img
+                src="assets/avatar/guide.webp"
+                width="120"
+                height="130"
+                alt="Baobao"
+                data-alt-zh="包包"
+              />
+            </picture>
+            <div>
+              <h2 data-zh="问问包包">Ask Baobao!</h2>
+              <span id="api-status" data-en="Offline Q&amp;A" data-zh="离线问答">Offline Q&amp;A</span>
+            </div>
+          </div>
+          <div class="qa">
+            <div class="quick">
+              <button data-question="motion" data-zh="研究方向">Research focus</button>
+              <button data-question="phys">PhysFlowNet</button>
+              <button data-question="spectral">Spectral Scalpel</button>
+            </div>
+            <p id="answer" role="status" aria-live="polite">
+              What would you like to know about Xueting’s research?
+            </p>
+            <form id="ask">
+              <input
+                id="question"
+                placeholder="Ask about a paper…"
+                aria-label="Question"
+                data-label-zh="问题"
+                required
+                maxlength="400"
+              />
+              <button aria-label="Ask" data-label-zh="发送">
+                <svg class="icon" aria-hidden="true" width="22" height="22"><use href="#i-next" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Xueting Liu</span>
+        <a href="#home"
+          ><span data-zh="返回顶部">Back to top</span
+          ><svg class="icon" aria-hidden="true" width="16" height="16"><use href="#i-up" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="details" aria-labelledby="detailtitle">
+      <button id="close" class="close" aria-label="Close" data-label-zh="关闭">
+        <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-x" /></svg>
+      </button>
+      <h2 id="detailtitle"></h2>
+      <p id="detailtext"></p>
+      <pre id="bib" lang="en"></pre>
+      <button class="btn primary" id="copy" aria-live="polite">Copy BibTeX</button>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="demo-title">
+      <button class="close" aria-label="Close" data-label-zh="关闭">
+        <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-x" /></svg>
+      </button>
+      <h2 id="demo-title" data-zh="骨架动作演示">Motion demo</h2>
+      <p data-zh="拖动时间轴，观察行走、放慢脚步和抬臂时的关节变化。这段动作由程序模拟生成。">
+        Drag the timeline to follow a simulated skeleton as it walks, slows down and raises its arms.
+      </p>
+      <div class="visual-top"><span id="phase"></span><span id="frame"></span></div>
+      <canvas id="motion" aria-label="Synthetic skeleton motion" data-label-zh="模拟的骨架动作"></canvas>
+      <div class="scrubber">
+        <button id="play" aria-label="Pause or play" data-label-zh="暂停或播放">Ⅱ</button>
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="239"
+          value="0"
+          aria-label="Frame"
+          data-label-zh="帧"
+        />
+      </div>
+    </dialog>
+  </body>
+</html>
