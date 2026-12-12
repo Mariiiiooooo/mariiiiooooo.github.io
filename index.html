@@ -286,32 +286,65 @@
       <section class="wrap block" id="publications">
         <div class="head">
           <i class="slashes" aria-hidden="true"></i>
-          <h2 data-zh="代表性论文">Selected publications</h2>
+          <h2 data-zh="论文列表">Publications</h2>
           <span class="rule"></span>
+          <a
+            class="scholar-link"
+            href="https://scholar.google.com/citations?user=h2tBn5EAAAAJ"
+            target="_blank"
+            rel="noopener"
+          >
+            <span data-zh="谷歌学术">Google Scholar</span
+            ><svg class="icon" aria-hidden="true" width="16" height="16"><use href="#i-out" /></svg>
+          </a>
         </div>
         <div class="filters">
           <div role="group" aria-label="Filter by topic" data-label-zh="按方向筛选">
             <button aria-pressed="true" data-filter="all" data-zh="全部">All</button>
-            <button aria-pressed="false" data-filter="vision" data-zh="视觉感知">
-              Visual perception
+            <button aria-pressed="false" data-filter="vision" data-zh="水下研究">Underwater</button>
+            <button aria-pressed="false" data-filter="motion" data-zh="动作分割">
+              Action segmentation
             </button>
-            <button aria-pressed="false" data-filter="motion" data-zh="动作理解">Human motion</button>
+            <button aria-pressed="false" data-filter="behavior" data-zh="行为与认知">Behavior</button>
           </div>
-          <label class="search"
-            ><svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-search" /></svg
-            ><input
-              type="search"
-              id="search"
-              placeholder="Search papers"
-              aria-label="Search papers"
-              data-label-zh="搜索论文"
-          /></label>
+          <div class="refine">
+            <select id="year" aria-label="Publication year" data-label-zh="发表年份">
+              <option value="all" data-zh="全部年份">All years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <label class="search"
+              ><svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-search" /></svg
+              ><input
+                type="search"
+                id="search"
+                placeholder="Search papers"
+                aria-label="Search papers"
+                data-label-zh="搜索论文"
+            /></label>
+          </div>
+        </div>
+        <div class="results-bar">
+          <span role="status" aria-live="polite" id="matches">9 publications</span>
+          <button id="reset-papers" data-zh="清除筛选" hidden>Clear filters</button>
+          <button id="export-bib">
+            <span data-zh="导出 BibTeX">Export BibTeX</span
+            ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-down" /></svg>
+          </button>
         </div>
         <div class="papers">
           <article
+            id="paper-phys"
             class="paper"
             data-category="vision"
-            data-keywords="水下 目标检测 物理 表征 physflownet eccv 2026 underwater object detection physics spatio spectral manifold"
+            data-year="2026"
+            data-venue="ECCV"
+            data-short="PhysFlowNet"
+            data-key="Liu2026PhysFlowNet"
+            data-pages="613-631"
+            data-doi="10.1007/978-3-032-37038-9_35"
+            data-keywords="水下 目标检测 物理 表征 physics spatio spectral manifold"
           >
             <a
               href="physflownet.html"
@@ -342,7 +375,10 @@
                   ><span data-zh="出版页面">Publisher</span
                   ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
                 ></a>
-
+                <a href="https://github.com/Mariiiiooooo/PhysFlowNet" rel="noopener" target="_blank"
+                  ><span data-zh="代码">Code</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
                 <button data-details="phys" aria-haspopup="dialog">
                   <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
                 </button>
@@ -350,9 +386,15 @@
             </div>
           </article>
           <article
+            id="paper-spectral"
             class="paper"
             data-category="motion"
-            data-keywords="骨架 频域 人体 动作 分割 spectral scalpel cvpr 2026 skeleton action segmentation frequency"
+            data-year="2026"
+            data-venue="CVPR"
+            data-short="Spectral Scalpel"
+            data-key="Ji_2026_CVPR"
+            data-pages="12849-12859"
+            data-keywords="骨架 频域 人体 动作 分割 骨骼 human motion"
           >
             <a
               href="spectral-scalpel.html"
@@ -386,6 +428,10 @@
                   ><span data-zh="论文">Paper</span
                   ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
                 ></a>
+                <a href="https://arxiv.org/abs/2603.24134" rel="noopener" target="_blank"
+                  ><span>arXiv</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
                 <a href="https://github.com/HaoyuJi/SpecScalpel" rel="noopener" target="_blank"
                   ><span data-zh="代码">Code</span
                   ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
@@ -396,8 +442,383 @@
               </div>
             </div>
           </article>
+          <article
+            id="paper-lady"
+            class="paper"
+            data-category="motion"
+            data-year="2026"
+            data-venue="CVPR"
+            data-short="LaDy"
+            data-key="Ji2026LaDy"
+            data-pages="34449-34459"
+            data-keywords="骨架 人体 动作 分割 拉格朗日 动力学 时空 骨骼 human motion"
+          >
+            <a
+              class="cover illustration"
+              href="https://openaccess.thecvf.com/content/CVPR2026/html/Ji_LaDy_Lagrangian-Dynamic_Informed_Network_for_Skeleton-based_Action_Segmentation_via_Spatial-Temporal_CVPR_2026_paper.html"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/lady.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">CVPR 2026 <span data-zh="动作分割">Action segmentation</span></p>
+              <h3 lang="en">
+                <a
+                  href="https://openaccess.thecvf.com/content/CVPR2026/html/Ji_LaDy_Lagrangian-Dynamic_Informed_Network_for_Skeleton-based_Action_Segmentation_via_Spatial-Temporal_CVPR_2026_paper.html"
+                  rel="noopener"
+                  target="_blank"
+                  >LaDy: Lagrangian-Dynamic Informed Network for Skeleton-based Action Segmentation via
+                  Spatial-Temporal Modulation</a
+                >
+              </h3>
+              <p class="authors">
+                Haoyu Ji, <strong>Xueting Liu</strong>, Yu Gao, Wenze Huang, Zhihao Yang, Weihong Ren,
+                Zhiyong Wang, Honghai Liu
+              </p>
+              <div class="paperlinks">
+                <a
+                  href="https://openaccess.thecvf.com/content/CVPR2026/html/Ji_LaDy_Lagrangian-Dynamic_Informed_Network_for_Skeleton-based_Action_Segmentation_via_Spatial-Temporal_CVPR_2026_paper.html"
+                  rel="noopener"
+                  target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a href="https://arxiv.org/abs/2603.24097" rel="noopener" target="_blank"
+                  ><span>arXiv</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a href="https://github.com/HaoyuJi/LaDy" rel="noopener" target="_blank"
+                  ><span data-zh="代码">Code</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="lady" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-edge"
+            class="paper"
+            data-category="vision"
+            data-year="2026"
+            data-venue="ICMA"
+            data-short="Edge-Accelerated Detection"
+            data-key="Liu2026Edge"
+            data-pages="272-277"
+            data-doi="10.1109/ICMA69663.2026.11647542"
+            data-keywords="水下 目标检测 机器人 潜航器 边缘 加速 嵌入式 部署"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1109/ICMA69663.2026.11647542"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/edge.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">ICMA 2026 <span data-zh="边缘计算">Edge computing</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1109/ICMA69663.2026.11647542" rel="noopener" target="_blank"
+                  >Edge-Accelerated Underwater Object Detection for AUVs: System Design and Deployment
+                  Validation</a
+                >
+              </h3>
+              <p class="authors"><strong>Xueting Liu</strong>, Chunying Li, Shuxiang Guo</p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1109/ICMA69663.2026.11647542" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="edge" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-icca"
+            class="paper"
+            data-category="behavior"
+            data-year="2026"
+            data-venue="ICCA"
+            data-short="Visual-Cognitive Assessment"
+            data-key="Tang2026VisualCognitive"
+            data-pages="2042-2047"
+            data-doi="10.1109/ICCA69928.2026.11618273"
+            data-keywords="交互 儿童 孤独症 自闭症 评估 视觉 认知 ASD behavior"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1109/ICCA69928.2026.11618273"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/icca.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">ICCA 2026 <span data-zh="视觉认知">Visual cognition</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1109/ICCA69928.2026.11618273" rel="noopener" target="_blank"
+                  >An Interactive System for Assessing Visual-Cognitive Abilities in Children with Autism
+                  Spectrum Disorder</a
+                >
+              </h3>
+              <p class="authors">
+                Ziyang Tang, Haoyu Ji, Jinbin Guo, Zhihao Yang, Wenze Huang, Yu Gao,
+                <strong>Xueting Liu</strong>, Jiao Liu, Hui Hu, Peile Zhang, Weihong Ren, Zhiyong Wang,
+                Honghai Liu
+              </p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1109/ICCA69928.2026.11618273" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="icca" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-hkafer"
+            class="paper"
+            data-category="behavior"
+            data-year="2026"
+            data-venue="AAAI"
+            data-short="HKAFER"
+            data-key="Gao2026HKAFER"
+            data-pages="4203-4211"
+            data-doi="10.1609/aaai.v40i6.42416"
+            data-keywords="人脸 表情 识别 参数高效 微调 行为 behavior"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1609/aaai.v40i6.42416"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/hkafer.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">AAAI 2026 <span data-zh="表情识别">Facial expression</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1609/aaai.v40i6.42416" rel="noopener" target="_blank"
+                  >HKAFER: Achieve Visual Parameter-Efficient Fine-Tuning via Heterogeneous Kronecker
+                  Adaptation for Facial Expression Recognition</a
+                >
+              </h3>
+              <p class="authors">
+                Yu Gao, Haoyu Ji, Zhiyong Wang, Wenze Huang, Qian Dong, Zhihao Yang,
+                <strong>Xueting Liu</strong>, Weihong Ren, Honghai Liu
+              </p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1609/aaai.v40i6.42416" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a
+                  href="https://ojs.aaai.org/index.php/AAAI/article/download/42416/46377"
+                  rel="noopener"
+                  target="_blank"
+                  ><span>PDF</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="hkafer" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-wfda"
+            class="paper"
+            data-category="vision"
+            data-year="2025"
+            data-venue="IROS"
+            data-short="WFDA"
+            data-key="Liu2025WFDA"
+            data-pages="15127-15134"
+            data-doi="10.1109/IROS60139.2025.11247598"
+            data-keywords="水下 目标检测 小波 频率 分解 聚合"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1109/IROS60139.2025.11247598"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/wfda.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">IROS 2025 <span data-zh="水下视觉">Underwater vision</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1109/IROS60139.2025.11247598" rel="noopener" target="_blank"
+                  >WFDA: Wavelet-Based Frequency Decomposition and Aggregation for Underwater Object
+                  Detection</a
+                >
+              </h3>
+              <p class="authors"><strong>Xueting Liu</strong>, Chunying Li, Shuxiang Guo</p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1109/IROS60139.2025.11247598" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a
+                  href="https://rasevents.org/uploads/documents/pdfviewer/dd/57/205019-3941.pdf"
+                  rel="noopener"
+                  target="_blank"
+                  ><span>PDF</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <a href="https://github.com/Mariiiiooooo/WFDA" rel="noopener" target="_blank"
+                  ><span>GitHub</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="wfda" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-had"
+            class="paper"
+            data-category="vision"
+            data-year="2025"
+            data-venue="ICMA"
+            data-short="HAD-Net"
+            data-key="Liu2025HADNet"
+            data-pages="880-885"
+            data-doi="10.1109/ICMA65362.2025.11120645"
+            data-keywords="水下 目标检测 混合注意力 动态 网络 潜航器"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1109/ICMA65362.2025.11120645"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/had.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">ICMA 2025 <span data-zh="水下视觉">Underwater vision</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1109/ICMA65362.2025.11120645" rel="noopener" target="_blank"
+                  >HAD-Net: A Hybrid Attention Driven Dynamic Network for AUV-Based Underwater Object
+                  Detection</a
+                >
+              </h3>
+              <p class="authors">
+                <strong>Xueting Liu</strong>, Shuxiang Guo, Chunying Li, Sihan Gao, Qirong Lei, Weizhi Wu
+              </p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1109/ICMA65362.2025.11120645" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="had" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article
+            id="paper-pid"
+            class="paper"
+            data-category="vision"
+            data-year="2024"
+            data-venue="ICMA"
+            data-short="Fuzzy PID"
+            data-key="Liu2024FuzzyPID"
+            data-pages="1502-1507"
+            data-doi="10.1109/ICMA61710.2024.10633171"
+            data-keywords="水下 机器人 模糊 控制 椭球 形"
+          >
+            <a
+              class="cover illustration"
+              href="https://doi.org/10.1109/ICMA61710.2024.10633171"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="550"
+                alt=""
+                src="assets/images/pid.webp"
+            /></a>
+            <div class="paperbody">
+              <p class="venue">ICMA 2024 <span data-zh="机器人控制">Robot control</span></p>
+              <h3 lang="en">
+                <a href="https://doi.org/10.1109/ICMA61710.2024.10633171" rel="noopener" target="_blank"
+                  >Study on a Novel Fuzzy PID Control System for the Ellipsoidal Underwater Robot</a
+                >
+              </h3>
+              <p class="authors">
+                <strong>Xueting Liu</strong>, Shuxiang Guo, Chunying Li, Qirong Lei, Jinglei Nie
+              </p>
+              <div class="paperlinks">
+                <a href="https://doi.org/10.1109/ICMA61710.2024.10633171" rel="noopener" target="_blank"
+                  ><span data-zh="论文">Paper</span
+                  ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg
+                ></a>
+                <button data-details="pid" aria-haspopup="dialog">
+                  <span data-zh="引用">Cite</span><b aria-hidden="true">”</b>
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
-        <p id="empty" hidden data-zh="没有匹配的论文。">No matching papers.</p>
+        <p id="empty" hidden data-zh="没有匹配的论文，请更换关键词或清除筛选。">
+          No matching papers. Try another keyword or clear the filters.
+        </p>
       </section>
       <section class="wrap block" id="journey">
         <div class="head">
@@ -478,8 +899,8 @@
           <div class="qa">
             <div class="quick">
               <button data-question="motion" data-zh="研究方向">Research focus</button>
-              <button data-question="phys">PhysFlowNet</button>
-              <button data-question="spectral">Spectral Scalpel</button>
+              <button data-question="underwater" data-zh="水下研究">Underwater</button>
+              <button data-question="cvpr" data-zh="动作分割">CVPR 2026</button>
             </div>
             <p id="answer" role="status" aria-live="polite">
               What would you like to know about Xueting’s research?
