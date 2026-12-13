@@ -476,10 +476,13 @@ h3,
   position: relative;
   isolation: isolate;
 }
-.cover > img,
 .cover:after,
 .cover:before {
   content: '';
+}
+.cover > img,
+.cover:after,
+.cover:before {
   position: absolute;
   inset: 0;
   clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
