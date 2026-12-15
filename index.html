@@ -16,7 +16,7 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/site.css?v=mobile-covers-1" />
+    <link rel="stylesheet" href="assets/css/site.css?v=baobao-2" />
     <script defer src="assets/js/site.js"></script>
     <script defer src="assets/js/motion.js"></script>
   </head>
@@ -138,47 +138,24 @@
           </div>
           <div class="hero-art">
             <div class="impact" aria-hidden="true">
-              <svg viewBox="0 0 900 700" preserveAspectRatio="none" width="100%" height="100%">
+              <svg viewBox="0 0 600 600" preserveAspectRatio="none" width="100%" height="100%">
                 <defs>
-                  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
-                    <circle cx="3" cy="3" r="2.25" />
-                    <circle cx="9" cy="9" r="2.25" />
+                  <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="2.3" />
+                    <circle cx="8" cy="8" r="2.3" />
                   </pattern>
-                  <linearGradient id="fade" x2=".68" y2=".33">
+                  <linearGradient id="fade" x2="0.6" y2="0.65">
                     <stop stop-color="white" />
                     <stop offset="1" />
                   </linearGradient>
-                  <mask id="dotmask"><path fill="url(#fade)" d="M70 0H900V700H70z" /></mask>
+                  <mask id="dotmask"><path fill="url(#fade)" d="M0 0H600V600H0Z" /></mask>
                 </defs>
-                <path fill="#fff" d="M314 0 135 238l76-28L0 537l115-88L19 700h881V0Z" />
-                <path fill="var(--red)" d="M330 0 151 230l85-41L21 512l99-86-88 274h868V0Z" />
-                <path
-                  mask="url(#dotmask)"
-                  fill="url(#dots)"
-                  opacity=".65"
-                  d="M343 0 156 248l107-60L67 478l80-68-95 290h850V0Z"
-                />
-                <path
-                  fill="var(--black)"
-                  d="M411 0 243 141 370 0ZM604 0 314 150 536 0Zm296 54L539 254 900 180v35L525 356l375-67v83L464 444l436-25v101L382 507l518 79v114H614l-280-163 155 163H126l133-195L70 700H25l178-311-98 65 154-207L66 407l209-231-91 32L380 0H900Z"
-                />
-                <path
-                  fill="var(--red)"
-                  d="M900 0 527 210 842 0zM900 114 640 242l260-87zm0 120L628 355l272-69zm0 125L706 401l194-24zm0 120-258-48 258 22zM448 700 346 556l156 144zM743 700 382 500l518 199Z"
-                />
-                <path
-                  fill="#fff"
-                  d="M900 70 597 245l303-120zm0 162L656 342l244-80zm0 171-287 10 287 20zm0 228L653 526l247 59zM282 700l27-187 27 187zM79 587l99-146L28 700h24l87-155zM299 106l86-106h48zM462 0 301 128 492 0z"
-                />
-                <path
-                  fill="var(--red)"
-                  d="M901 3 454 210l56-65-286 86L335 0h41l-53 88L575 0zm0 526-173-46 173 14zm0 148-286-91 263 119h22zM48 700l224-267L114 700z"
-                />
-                <path
-                  opacity=".8"
-                  fill="url(#dots)"
-                  d="M140 272 368 25l89-12-137 175zM900 535v152L616 531zM732 0h169v34L667 104z"
-                />
+                <path fill="var(--red)" d="M600 0 304 290l54-21L63 553l77-45L0 600h600Z" />
+                <path fill="url(#dots)" mask="url(#dotmask)" d="M600 0 68 556l145-58L0 600h600Z" />
+                <path fill="var(--black)" d="m600 98-134 123 134-90ZM600 173 442 295l158-95ZM600 347 158 531l442-60ZM600 493 290 600h57l253-84Z" />
+                <path fill="white" d="M600 156 483 248l117-80ZM600 429 296 496l304-57ZM92 600l146-89-106 89Z" />
+                <path fill="var(--red)" d="m600 380-190 60 190-31ZM600 443l-72 30 72-8Z" />
+                <path fill="url(#dots)" opacity=".8" d="m600 482-199 118h199Z" />
               </svg>
             </div>
             <a
@@ -187,14 +164,17 @@
               aria-label="Ask Baobao about my research"
               data-label-zh="问包包关于我的研究"
             >
-              <img
-                src="assets/images/baobao.webp"
-                fetchpriority="high"
-                width="1254"
-                height="1254"
-                alt="Baobao, my white lop-eared rabbit"
-                data-alt-zh="我的小垂耳兔包包"
-              />
+              <picture>
+                <source media="(max-width: 720px)" srcset="assets/images/baobao-small.webp" />
+                <img
+                  src="assets/images/baobao-seated.webp"
+                  fetchpriority="high"
+                  width="800"
+                  height="800"
+                  alt="Baobao, my white lop-eared rabbit"
+                  data-alt-zh="我的小垂耳兔包包"
+                />
+              </picture>
               <span class="shout"
                 ><span
                   ><span data-zh="问问包包">Ask Baobao!</span
