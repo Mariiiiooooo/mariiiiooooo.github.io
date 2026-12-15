@@ -17,14 +17,16 @@
   font-weight: 100 1000;
 }
 :root {
-  --black: #09090b;
-  --red: #fa092c;
-  --paper: #fafaf9;
-  --ink: #0a0a0c;
-  --text: #48484f;
+  --black: #060607;
+  --red: #f01923;
+  --ivory: #fff9e9;
+  --gold: #ffcf41;
+  --paper: #fbf9f3;
+  --ink: #090909;
+  --text: #424042;
   --line: #c7c7c9;
-  --soft: #eaeaec;
-  --accent: #cb0021;
+  --soft: #ece9df;
+  --accent: #bf0c18;
   --navh: 78px;
   --sans: DM, Arial, 'Microsoft YaHei', sans-serif;
   --title: Anton, Impact, 'Arial Narrow', var(--sans);
@@ -33,12 +35,12 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --paper: #151519;
+  --paper: #101011;
   --ink: #fff;
   --text: #cccbd0;
   --line: #4f4e54;
   --soft: #25252a;
-  --accent: #ff4a63;
+  --accent: #ff5156;
   color-scheme: dark;
 }
 * {
@@ -187,7 +189,7 @@ footer .wrap {
 .tools button:hover,
 .brand:hover,
 footer a:hover {
-  color: #ff3451;
+  color: var(--gold);
 }
 .actions {
   gap: 30px;
@@ -222,7 +224,7 @@ footer a:hover {
   color: #fff;
 }
 .btn.primary:before {
-  background: #e80023;
+  background: #d30b19;
 }
 .btn:hover {
   transform: translate(2px, -3px);

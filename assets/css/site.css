@@ -24,7 +24,7 @@
   content: '';
   position: absolute;
   inset: 2px -13px;
-  background: #e50024;
+  background: var(--red);
   transform: skew(-17deg) rotate(-2deg) scaleX(0);
   z-index: -1;
   transition: transform 0.15s;
@@ -38,8 +38,8 @@
 }
 /* The artwork and copy share one width reference. */
 .hero {
-  background: var(--black);
-  color: white;
+  background: var(--red);
+  color: var(--ivory);
   position: relative;
   overflow: clip;
   isolation: isolate;
@@ -49,10 +49,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(#fff2 1.3px, transparent 1.6px);
+  z-index: -2;
+  background-image: radial-gradient(#19020266 1.5px, transparent 1.8px);
   background-size: 7px 7px;
-  mask-image: linear-gradient(65deg, #000, transparent 15%),
-    linear-gradient(-103deg, #0005, transparent 68%);
+  mask-image: linear-gradient(70deg, black, transparent 24%), linear-gradient(-105deg, black, transparent 52%);
 }
 .hero::after {
   content: '';
@@ -74,7 +74,6 @@
   width: 70%;
   padding: clamp(36px, 3.3vw, 56px) 0 clamp(72px, 6.2vw, 112px);
   position: relative;
-  z-index: 3;
   pointer-events: none;
 }
 .hero-copy > * {
@@ -82,6 +81,7 @@
   width: fit-content;
 }
 .kicker {
+  color: var(--black);
   display: flex;
   align-items: center;
   gap: 13px;
@@ -102,19 +102,26 @@
   margin-right: 23px;
   flex: none;
 }
+.kicker i {
+  background: var(--black);
+  box-shadow: 11px 0 var(--black), 22px 0 var(--black);
+}
 h1 {
+  text-shadow: -0.045em 0.045em var(--black);
+  z-index: 2;
   font: 400 min(10.5vw, 158px) / 1.1 var(--title);
   white-space: nowrap;
   letter-spacing: -0.015em;
   text-transform: uppercase;
   transform: skew(-10deg) rotate(-3deg);
   transform-origin: 0 70%;
-  margin: 24px 0 16px -3px;
+  margin: 22px 0 44px -3px;
   position: relative;
 }
 h1 > span {
   display: inline;
-  color: var(--red);
+  color: var(--black);
+  text-shadow: none;
 }
 .star {
   display: block;
@@ -138,15 +145,27 @@ h1 .star {
   width: 0.36em;
   margin-left: 0.07em;
   transform: rotate(9deg);
-  color: white;
+  color: var(--gold);
 }
 .bio {
+  position: relative;
   max-width: min(72%, 585px);
   font-size: clamp(16px, 1.21vw, 19px);
   line-height: 1.55;
   color: #c6c6cb;
   letter-spacing: -0.01em;
   text-wrap: pretty;
+}
+.bio:before {
+  content: '';
+  position: absolute;
+  inset: -25px auto auto calc(50% - 100vw);
+  width: 200vw;
+  height: 1600px;
+  background: var(--black);
+  transform: skewY(-2.3deg);
+  transform-origin: 50% 0;
+  z-index: -1;
 }
 .role {
   font-weight: 700;
@@ -185,15 +204,15 @@ h1 .star {
 }
 .portrait {
   position: absolute;
-  width: 37%;
-  left: 57%;
-  bottom: 1.5%;
+  width: 52%;
+  left: 58%;
+  bottom: -11%;
 }
 .portrait img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(-8px 5px 0 var(--black));
+  filter: drop-shadow(-5px 3px 0 var(--ivory));
 }
 .baobao {
   pointer-events: auto;
@@ -294,15 +313,15 @@ h1 .star {
 .s1 {
   color: white;
   width: 4.2%;
-  left: 60%;
-  top: 14%;
+  left: 55%;
+  top: 9%;
   transform: rotate(-16deg);
 }
 .s2 {
-  color: var(--red);
+  color: var(--black);
   width: 2%;
-  left: 58%;
-  top: 24%;
+  left: 53%;
+  top: 6%;
   transform: rotate(24deg);
 }
 .s3 {
@@ -326,18 +345,32 @@ h1 .star {
 .head {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 36px;
+  gap: 24px;
+  margin-bottom: 40px;
 }
 .head .slashes {
-  font-size: 32px;
-  width: 8px;
-  margin-left: 6px;
+  display: none;
+}
+.head h2 {
+  padding: 0.12em 0.48em 0.17em;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: -6px 5px var(--red);
+  transform: rotate(-1.5deg) skew(-12deg);
+}
+.head h2::after {
+  content: '';
+  position: absolute;
+  inset: 0 -13px 0 auto;
+  width: 9px;
+  background: var(--red);
+  clip-path: polygon(10% 0, 100% 0, 0 100%);
 }
 .rule {
-  height: 2px;
+  height: 9px;
   flex: auto;
   background: var(--ink);
+  clip-path: polygon(0 0, 100% 42%, 85% 51%, 100% 65%, 0 100%, 12% 51%);
 }
 h2 {
   font: 400 clamp(35px, 3.1vw, 50px) / 1.1 var(--title);
@@ -377,12 +410,18 @@ h2 {
   position: absolute;
   top: 4%;
   left: -7%;
-  border-left: 1px solid var(--line);
+  border-left: 3px solid var(--ink);
   transform: skew(-10deg);
 }
 .sketch {
-  width: 24%;
-  max-width: 96px;
+  width: 27%;
+  max-width: 108px;
+  padding: 10px;
+  background: var(--black);
+  color: var(--ivory);
+  --paper: var(--black);
+  clip-path: polygon(7% 8%,100% 0,89% 94%,0 100%);
+
   align-self: flex-start;
   margin-top: 3px;
   transition: transform 0.22s;
@@ -476,6 +515,8 @@ h3,
 .cover {
   display: block;
   aspect-ratio: 2.05;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(4px -4px 0 var(--ink)) drop-shadow(-2px 2px 0 var(--ink));
   position: relative;
   isolation: isolate;
 }
@@ -493,7 +534,7 @@ h3,
 }
 .cover:before {
   background: var(--red);
-  transform: translate(-5px, 6px);
+  transform: translate(-7px, 8px);
 }
 .cover > img {
   width: 100%;
@@ -567,7 +608,9 @@ h3,
   gap: 7%;
 }
 .minihead {
-  color: var(--accent);
+  color: var(--ink);
+  border-left: 8px solid var(--red);
+  padding-left: 12px;
   margin-bottom: 22px;
 }
 .event {
@@ -577,6 +620,12 @@ h3,
   border-top: 1px solid var(--line);
 }
 .event time {
+  align-self: start;
+  width: fit-content;
+  background: var(--black);
+  color: var(--gold);
+  padding: 5px 9px;
+  transform: skew(-9deg) rotate(-2deg);
   font: var(--label);
   text-transform: uppercase;
 }
@@ -629,7 +678,7 @@ h3,
   max-width: 9vw;
   height: auto;
   display: block;
-  filter: grayscale(1) drop-shadow(-6px 6px 0 black);
+  filter: drop-shadow(-6px 6px 0 black);
 }
 .mascot h2 {
   font-size: clamp(36px, 4.1vw, 70px);
@@ -657,7 +706,7 @@ h3,
 }
 .quick button:hover,
 .quick button[aria-pressed='true'] {
-  color: #ff5972;
+  color: var(--gold);
 }
 #answer {
   margin: 20px 0 23px;
@@ -761,16 +810,13 @@ html[lang='zh-CN'] .role span:empty {
 }
 @media (max-width: 1180px) {
   .portrait {
-    width: 39%;
-    left: 54%;
+    width: 54%;
+    left: 56%;
   }
   .baobao {
     width: 15%;
   }
-  .s4 {
-    top: 18%;
-    right: -2%;
-  }
+
   .disciplines article {
     flex-direction: column;
     gap: 12px;
@@ -801,6 +847,9 @@ html[lang='zh-CN'] .role span:empty {
   }
   .stage {
     min-height: 435px;
+  }
+  .portrait {
+    bottom: -4%;
   }
   .role {
     font-size: 15px;
@@ -943,7 +992,7 @@ html[lang='zh-CN'] .role span:empty {
   }
   .kicker {
     font-size: 16px;
-    margin: 0 0 15px 3px;
+    margin: 0 0 12px 3px;
   }
   .kicker i,
   .slashes {
@@ -955,7 +1004,7 @@ html[lang='zh-CN'] .role span:empty {
   }
   h1 {
     font-size: 17.8vw;
-    margin: 0 0 12px 2px;
+    margin: 0 0 32px 2px;
     transform: skew(-10deg) rotate(-2deg);
     letter-spacing: -0.02em;
   }
@@ -980,17 +1029,18 @@ html[lang='zh-CN'] .role span:empty {
     position: relative;
     inset: auto;
     width: 111.112%;
-    margin: 4px -5.556% 0;
+    margin: 12px -5.556% 0;
     height: min(63vw, 315px);
   }
   .impact {
     inset: 0 0 -1% 0;
+    background: var(--red);
     clip-path: polygon(0 55%, 69% 9%, 60% 23%, 100% 0, 100% 100%, 0 100%);
   }
   .portrait {
-    width: min(58vw, 290px);
-    left: calc(50% - min(39vw, 195px));
-    bottom: 0;
+    width: min(71vw, 355px);
+    left: calc(50% - min(43vw, 215px));
+    bottom: -12%;
   }
   .baobao {
     bottom: 10%;
@@ -1013,13 +1063,14 @@ html[lang='zh-CN'] .role span:empty {
     width: 14px;
   }
   .s1 {
-    top: 30%;
+    top: 17%;
     left: 6%;
     width: 6%;
   }
   .s2 {
-    top: 20%;
+    top: 9%;
     left: 11%;
+    color: var(--gold);
     width: 3%;
   }
   .s3 {
@@ -1033,7 +1084,7 @@ html[lang='zh-CN'] .role span:empty {
     width: 2.5%;
   }
   .head {
-    gap: 12px;
+    gap: 18px;
     margin-bottom: 28px;
   }
   .head .slashes {
@@ -1041,7 +1092,7 @@ html[lang='zh-CN'] .role span:empty {
     width: 5px;
   }
   h2 {
-    font-size: clamp(26px, 6.4vw, 37px);
+    font-size: clamp(20px, 5.85vw, 37px);
   }
   #show-motion {
     font-size: 15px;
@@ -1109,7 +1160,7 @@ html[lang='zh-CN'] .role span:empty {
     padding: 16px 0;
   }
   .event time {
-    font-size: 17px;
+    font-size: 15px;
   }
   .exchange {
     display: block;
@@ -1251,7 +1302,7 @@ html[lang='zh-CN'] .role span:empty {
   text-decoration: underline;
 }
 #answer a {
-  color: #ff5972;
+  color: var(--gold);
   white-space: nowrap;
 }
 #answer a:hover {
@@ -1336,7 +1387,7 @@ html[lang='zh-CN'] .scholar-link {
 @media (max-width: 425px) {
   #publications .filters > div:first-child {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 14px 8px;
   }
   #publications .filters button {
@@ -1365,5 +1416,95 @@ html[lang='zh-CN'] .scholar-link {
   }
   #publications #year {
     padding-inline: 6px;
+  }
+}
+
+/* Comic print accents */
+.hero .btn.primary:before {
+  background: var(--red);
+  box-shadow: -4px 4px var(--ivory);
+}
+.hero .btn.primary:hover:before {
+  box-shadow: -6px 6px var(--gold);
+}
+.hero .btn.primary .icon,
+.shout .icon {
+  stroke-width: 4;
+}
+#menu a[aria-current]::before {
+  box-shadow: -4px 3px var(--ivory);
+}
+.shout > span,
+.shout:after {
+  background: var(--gold);
+}
+.quick button {
+  color: var(--ivory);
+  border-bottom: 2px solid var(--red);
+}
+.quick button:hover {
+  color: var(--gold);
+}
+footer {
+  border-top: 3px solid var(--red);
+}
+@media (max-width: 720px) {
+  .kicker i {
+    box-shadow: 8px 0 var(--black), 16px 0 var(--black);
+  }
+  .bio:before {
+    top: -14px;
+  }
+  .head h2 {
+    padding-inline: 0.33em;
+  }
+  .sketch {
+    padding: 7px;
+  }
+  .portrait img {
+    filter: drop-shadow(-3px 2px 0 var(--ivory));
+  }
+}
+@media (min-width: 721px) {
+  .s3,
+  .s4 {
+    display: none;
+  }
+  .portrait {
+    clip-path: polygon(0 0,100% 0,100% 40%,94% 38%,100% 49%,92% 48%,100% 57%,88% 56%,100% 69%,88% 65%,100% 84%,89% 82%,100% 100%,0 100%);
+  }
+}
+.filters button[aria-pressed='true'] {
+  color: var(--paper);
+  isolation: isolate;
+}
+.filters button[aria-pressed='true']:after {
+  z-index: -1;
+  inset: -4px -8px;
+  height: auto;
+  background: var(--ink);
+  transform: skew(-10deg) rotate(-2deg);
+  box-shadow: -3px 3px var(--red);
+}
+.filters label,
+#year {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.paperlinks > :first-child {
+  color: var(--accent);
+}
+.paperlinks > :first-child:hover {
+  color: var(--ink);
+}
+html[data-theme='dark'] .sketch {
+  background: var(--ivory);
+  color: var(--black);
+  --paper: var(--ivory);
+}
+@media (max-width: 425px) {
+  #publications .filters button {
+    text-align: left;
+    font-size: 13px;
   }
 }

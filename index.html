@@ -8,15 +8,15 @@
       name="description"
       content="Xueting Liu, Ph.D. researcher at Harbin Institute of Technology, Shenzhen. Research on human motion, computer vision and multimodal learning."
     />
-    <link rel="icon" href="assets/avatar/face-still.webp" type="image/webp" />
+    <link rel="icon" href="assets/images/baobao-icon.webp" type="image/webp" />
     <script>
       try {
         document.documentElement.dataset.theme =
           localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
       } catch {}
     </script>
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/site.css?v=cartoon-1" />
+    <link rel="stylesheet" href="assets/css/base.css?v=ink-1" />
+    <link rel="stylesheet" href="assets/css/site.css?v=ink-1" />
     <script defer src="assets/js/site.js"></script>
     <script defer src="assets/js/motion.js"></script>
   </head>
@@ -150,24 +150,25 @@
                   </linearGradient>
                   <mask id="dotmask"><path fill="url(#fade)" d="M0 0H600V600H0Z" /></mask>
                 </defs>
-                <path fill="white" d="M600 0H327L58 321l87-52L2 524l252-157-91 233h437Z" />
-                <path fill="var(--red)" d="M600 0H345L91 291l69-40L14 526l93-49-67 123h560Z" />
-                <path fill="url(#dots)" mask="url(#dotmask)" d="M600 0H345L91 291l69-40L14 526l93-49-67 123h560Z" />
-                <path fill="var(--black)" d="M395 0 209 200 473 0ZM600 80 365 311l235-138ZM600 202 376 354l224-64ZM600 351 309 444l291 6ZM600 505 341 487l259 93ZM0 600l198-327L48 600Z" />
-                <path fill="white" d="M466 0 266 158 504 0ZM600 125 418 278l182-115ZM600 240 422 338l178-76ZM600 412 415 433l185 5ZM20 600l137-247L41 600Z" />
-                <path fill="var(--red)" d="M600 0 364 194 600 45ZM600 216 421 328l179-93ZM600 390l-136 29 136-9Z" />
-                <path fill="url(#dots)" opacity=".8" d="m600 482-199 118h199ZM600 0H492l-84 158 192-90Z" />
+                <path fill="var(--black)" d="M600 0H359L183 147l76-33L0 470l146-84L0 600h600Z" />
+                <path fill="var(--ivory)" d="M600 0H392L92 301l137-67L36 464l185-83L522 198 600 85Z" />
+                <path fill="var(--red)" d="M600 0H461L191 206l90-24L62 428l228-131 310-63Z" />
+                <path fill="var(--black)" d="M600 36 313 272 600 143ZM600 207 329 348l271-43ZM600 365 238 480l362-7Z" />
+                <path fill="url(#dots)" mask="url(#dotmask)" d="M600 0H463L132 370l129-89L66 600h534Z" />
+                <path fill="var(--gold)" d="M600 150 370 277l230-104ZM600 306 449 339l151-11ZM75 510l80-118L8 544Z" />
+                <path fill="var(--ivory)" d="M600 63 474 160l126-79ZM600 381l-201 70 201-45ZM600 532 405 492l195 68Z" />
+                <path fill="var(--red)" d="M600 415 282 519l318-35ZM600 499l-96 12 96 17Z" />
               </svg>
             </div>
             <picture class="portrait">
-              <source media="(max-width: 960px)" srcset="assets/images/xueting-720.webp" />
+              <source media="(max-width: 960px)" srcset="assets/images/xueting-ink-small.webp" />
               <img
-                src="assets/images/xueting-1200.webp"
+                src="assets/images/xueting-ink.webp"
                 fetchpriority="high"
-                width="1200"
-                height="1200"
-                alt="Cartoon of Xueting Liu winking and making a peace sign"
-                data-alt-zh="我的卡通形象，戴着圆框眼镜，眨眼比耶"
+                width="1254"
+                height="1254"
+                alt="Xueting Liu, illustrated in black, ivory and red"
+                data-alt-zh="我戴圆框眼镜、侧身回望的漫画肖像"
               />
             </picture>
             <a
@@ -177,7 +178,7 @@
               data-label-zh="问包包关于我的研究"
             >
               <img
-                src="assets/images/baobao-cartoon.webp"
+                src="assets/images/baobao-ink.webp"
                 width="540"
                 height="540"
                 alt="Baobao, my white lop-eared rabbit"
@@ -869,16 +870,7 @@
       <section id="assistant">
         <div class="wrap exchange">
           <div class="mascot">
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar/guide-still.webp" />
-              <img
-                src="assets/avatar/guide.webp"
-                width="120"
-                height="130"
-                alt="Baobao"
-                data-alt-zh="包包"
-              />
-            </picture>
+            <img src="assets/images/baobao-ink.webp" width="120" height="120" alt="Baobao" data-alt-zh="包包" />
             <div>
               <h2 data-zh="问问包包">Ask Baobao!</h2>
               <span id="api-status" data-en="Offline Q&amp;A" data-zh="离线问答">Offline Q&amp;A</span>
