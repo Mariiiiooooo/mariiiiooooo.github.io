@@ -1,0 +1,114 @@
+/* The timeline and its segment markers share one horizontal scale. */
+#viewer .motion-strip {
+  margin: 18px 0 3px;
+  background: var(--black);
+  color: #fff;
+  overflow: hidden;
+}
+#viewer #motion {
+  height: clamp(160px, min(30vh, 54vw), 258px);
+}
+#viewer .visual-top {
+  margin: 0;
+  padding: 12px 15px 2px;
+  color: #fff;
+}
+#phase {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+}
+#phase::before {
+  content: '';
+  width: 5px;
+  height: 16px;
+  margin-right: 8px;
+  background: var(--red);
+  box-shadow: 8px 0 var(--red);
+  transform: skew(-18deg);
+}
+#frame,
+.segments small {
+  font: 700 12px/1.1 Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+#viewer .scrubber {
+  gap: 14px;
+  align-items: flex-end;
+}
+#viewer #play {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 50px;
+}
+#play:hover {
+  background: #d50021;
+  color: white;
+}
+#play[data-playing='true'] .play-mark,
+#play[data-playing='false'] .pause-mark {
+  display: none;
+}
+.motion-track {
+  flex: 1;
+  min-width: 0;
+}
+#viewer #seek {
+  display: block;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  height: 34px;
+  cursor: ew-resize;
+}
+.segments {
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr;
+  gap: 3px;
+}
+.segments button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 50px;
+  color: var(--text);
+  background: var(--soft);
+  font: var(--label);
+  text-transform: uppercase;
+  transform: skew(-8deg);
+}
+.segments button:hover {
+  color: var(--accent);
+}
+.segments button[aria-current] {
+  color: white;
+  background: #d50021;
+}
+.segments small {
+  font-size: 11px;
+}
+html[lang='zh-CN'] :is(#phase, .segments button) {
+  font-size: 16px;
+  font-style: normal;
+}
+@media (max-width: 480px) {
+  #viewer .scrubber {
+    gap: 9px;
+  }
+  #viewer #play {
+    width: 42px;
+  }
+  .segments button {
+    font-size: clamp(12px, 3.7vw, 17px);
+  }
+  #viewer .visual-top {
+    padding: 10px 10px 0;
+    font-size: 15px;
+  }
+  #frame {
+    font-size: 11px;
+  }
+}

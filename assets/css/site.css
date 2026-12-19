@@ -159,6 +159,27 @@ h1 .star {
 .role span {
   display: block;
 }
+#try-motion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  margin: 0 0 2px;
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+#try-motion .icon {
+  color: #ff405a;
+  transition: transform 0.2s;
+}
+#try-motion:hover {
+  color: #ff526a;
+}
+#try-motion:hover .icon {
+  transform: scale(1.15);
+}
 .orcid {
   display: inline-flex;
   align-items: center;
@@ -175,13 +196,15 @@ h1 .star {
   box-shadow: -4px 4px white;
 }
 .hero-art {
-  pointer-events: none;
+  --center: 53%;
+  touch-action: pan-y pinch-zoom;
   position: absolute;
   container-type: size;
   inset: 0 -9vw 0 43%;
   isolation: isolate;
 }
 .impact {
+  pointer-events: none;
   position: absolute;
   inset: -1% 0 -1% -2%;
 }
@@ -191,42 +214,60 @@ h1 .star {
   position: absolute;
   inset: 0 -50vw 0 99.85%;
 }
-.baobao {
-  pointer-events: auto;
+.panel {
   position: absolute;
-  display: block;
-  inset: 6% auto auto 18%;
-  width: min(72%, 41vw);
-  width: min(74%, 84cqh, 630px);
   z-index: 1;
   aspect-ratio: 1;
+  width: var(--size);
+  left: calc(var(--center) - var(--size) / 2);
+  top: calc(45% - var(--size) / 2);
   isolation: isolate;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.baobao img {
+.baobao {
+  --size: min(67%, 71cqh, 540px);
+}
+.sprint {
+  --size: min(88%, 94cqh, 705px);
+  top: auto;
+  bottom: -1px;
+}
+.flow {
+  --size: min(74%, 79cqh, 595px);
+}
+.panel img {
   width: 100%;
   height: auto;
   display: block;
-  transform: rotate(4deg);
+  -webkit-user-drag: none;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  filter: drop-shadow(-12px 12px 0 #08080a);
+  filter: drop-shadow(-10px 11px 0 var(--black));
 }
-.baobao:hover img,
-.baobao:focus-visible img {
-  transform: translate(-1.4%, 2%) rotate(0deg) scale(1.035);
+.baobao img {
+  transform: rotate(4deg);
 }
+.sprint img {
+  filter: drop-shadow(3px -2px 0 white) drop-shadow(-10px 11px 0 var(--black));
+}
+.caption,
 .shout {
   position: absolute;
-  right: 1%;
-  bottom: 6%;
   color: var(--black);
-  background: var(--black);
-  font-size: clamp(22px, 2.05vw, 32px);
-  padding: 5px 5px 19px;
   transform: rotate(-6deg) skew(-10deg);
-  clip-path: polygon(0 2%, 34% 3%, 31% 0, 100% 1%, 99% 76%, 42% 77%, 22% 100%, 25% 77%, 0 81%);
   transition: transform 0.2s;
+  white-space: nowrap;
 }
-.shout > span {
+.shout {
+  right: -6%;
+  bottom: 3%;
+  background: var(--black);
+  font-size: clamp(22px, 1.95vw, 32px);
+  padding: 5px 5px 19px;
+  clip-path: polygon(0 2%, 34% 3%, 31% 0, 100% 1%, 99% 76%, 42% 77%, 22% 100%, 25% 77%, 0 81%);
+}
+.shout > span,
+.caption > span {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -241,12 +282,131 @@ h1 .star {
   height: 25%;
   clip-path: polygon(27% 0, 43% 0, 26% 100%);
 }
-.shout .icon {
+.caption {
+  font: var(--label);
+  font-size: clamp(21px, 2vw, 32px);
+  text-transform: uppercase;
+  bottom: 24%;
+  right: 4%;
+  filter: drop-shadow(-5px 5px 0 #050505);
+}
+.flow .caption {
+  bottom: 10%;
+  right: 0;
+}
+.caption small {
+  display: block;
+  font-size: 0.62em;
+  background: var(--black);
+  color: white;
+  padding: 5px 13px;
+  width: fit-content;
+  letter-spacing: 0.07em;
+}
+.caption > span {
+  box-shadow: 0 0 0 3px var(--black);
+}
+.panel .icon {
   stroke-width: 4;
   color: var(--red);
 }
-.baobao:hover .shout {
-  transform: rotate(-3deg) scale(1.06);
+.pager {
+  position: absolute;
+  z-index: 2;
+  left: var(--center);
+  bottom: max(9%, 44px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateX(-50%) skew(-12deg) rotate(-3deg);
+  background: var(--black);
+  box-shadow: 0 0 0 4px var(--black);
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  color: var(--black);
+  background: white;
+  width: 46px;
+  height: 42px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.pager .icon {
+  transform: skew(12deg);
+  stroke-width: 3;
+}
+.pager button:first-child .icon {
+  transform: skew(12deg) rotate(180deg);
+}
+.pager span {
+  display: flex;
+  align-items: baseline;
+  font: var(--label);
+  padding: 0 12px;
+  gap: 8px;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  transform: skew(12deg);
+}
+.pager b {
+  font-size: 23px;
+}
+.pager i {
+  display: block;
+  width: 4px;
+  height: 22px;
+  align-self: center;
+  transform: skew(-24deg);
+  background: var(--red);
+}
+.pager.waiting i {
+  animation: waiting 0.6s alternate infinite;
+}
+.pager button:focus-visible,
+.pager button:active {
+  color: white;
+  background: #e50024;
+}
+@media (hover: hover) {
+  .pager button:hover {
+    color: white;
+    background: #e50024;
+  }
+  .panel:hover img {
+    transform: translate(-1.4%, 2%) rotate(0deg) scale(1.035);
+  }
+  .panel:hover :is(.shout, .caption) {
+    transform: rotate(-3deg) scale(1.05);
+  }
+}
+@keyframes waiting {
+  to { scale: 1 0.25; }
+}
+@keyframes ink-cut {
+  from { clip-path: polygon(112% 0, 112% 0, 112% 100%, 88% 100%); }
+  to { clip-path: polygon(-10% 0, 112% 0, 112% 100%, -34% 100%); }
+}
+@keyframes stamp {
+  from { scale: 1.12; rotate: 4deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+@keyframes accent {
+  0% { scale: 0.2; rotate: -45deg; }
+  68% { scale: 1.14; rotate: 7deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cut-in img {
+    animation: ink-cut 0.27s cubic-bezier(0.25, 0.8, 0.28, 1) both;
+  }
+  .cut-in :is(.shout, .caption),
+  .shout {
+    animation: stamp 0.27s cubic-bezier(0.25, 0.8, 0.28, 1);
+  }
+  .hero .star {
+    animation: accent 0.42s ease-out backwards;
+  }
+  .hero .s1, .hero .s3 { animation-delay: 0.09s; }
+  .hero .s2, .hero .s4 { animation-delay: 0.18s; }
 }
 .hero-art > i {
   position: absolute;
@@ -256,19 +416,19 @@ h1 .star {
     scale 0.34s;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .baobao:hover ~ .s1 {
+  .panel:hover ~ .s1 {
     translate: -7px -8px;
     scale: 1.16;
   }
-  .baobao:hover ~ .s2 {
+  .panel:hover ~ .s2 {
     translate: 8px -6px;
     scale: 1.15;
   }
-  .baobao:hover ~ .s3 {
+  .panel:hover ~ .s3 {
     translate: 4px 10px;
     scale: 1.2;
   }
-  .baobao:hover ~ .s4 {
+  .panel:hover ~ .s4 {
     translate: -10px 11px;
     scale: 1.4;
   }
@@ -335,6 +495,20 @@ h1 .star {
   height: 2px;
   flex: auto;
   background: var(--ink);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule {
+      transform-origin: left;
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+    @keyframes rule-draw {
+      from { transform: scaleX(0.25); }
+      to { transform: scaleX(1); }
+    }
+  }
 }
 h2 {
   font: 400 clamp(35px, 3.1vw, 50px) / 1.1 var(--title);
@@ -437,7 +611,7 @@ h3,
 .filters button[aria-pressed='true']:after {
   content: '';
   position: absolute;
-  inset: auto 0 -5px;
+  inset: auto 0 0;
   height: 3px;
   background: var(--red);
   transform: skew(-25deg);
@@ -759,10 +933,9 @@ html[lang='zh-CN'] .role span:empty {
 @media (min-width: 1600px) {
   .hero-art {
     right: calc(640px - 50vw);
+    --center: 476px;
   }
-  .baobao {
-    left: 145px;
-  }
+
   .impact {
     left: -10px;
   }
@@ -780,11 +953,8 @@ html[lang='zh-CN'] .role span:empty {
   }
 }
 @media (max-width: 1180px) {
-  .baobao {
-    width: 74%;
-    width: min(74%, 83cqh);
-    top: max(6%, calc(49% - 37cqw));
-    left: 15%;
+  .hero-art {
+    --center: 51%;
   }
   .disciplines article {
     flex-direction: column;
@@ -813,14 +983,6 @@ html[lang='zh-CN'] .role span:empty {
   }
   .kicker {
     font-size: 17px;
-  }
-  .baobao {
-    top: max(6%, calc(47% - 38cqw));
-    left: 13%;
-  }
-  .shout {
-    bottom: 0;
-    right: 0;
   }
   .stage {
     min-height: 535px;
@@ -900,15 +1062,6 @@ html[lang='zh-CN'] .role span:empty {
   }
   .hero-art {
     left: 49%;
-  }
-  .baobao {
-    top: 19%;
-    width: 76%;
-    left: 12%;
-  }
-  .shout {
-    bottom: -7%;
-    right: 3%;
   }
   .actions {
     gap: 19px;
@@ -1013,12 +1166,12 @@ html[lang='zh-CN'] .role span:empty {
     gap: 24px;
   }
   .hero-art {
+    --center: 50%;
     position: relative;
-    container-type: normal;
     inset: auto;
     width: 111.112%;
-    margin: -7px -5.556% 0;
-    aspect-ratio: 1.4;
+    height: 84vw;
+    margin: 6px -5.556% 0;
   }
   .impact {
     inset: 0 -2% -1% -14%;
@@ -1028,24 +1181,53 @@ html[lang='zh-CN'] .role span:empty {
     display: none;
   }
   .baobao {
-    top: 2%;
-    width: 64%;
-    left: 24%;
+    --size: 57%;
+    top: 4%;
   }
-  .baobao img {
+  .flow {
+    --size: 63%;
+    top: 1%;
+  }
+  .sprint {
+    --size: 80%;
+  }
+  .baobao img, .flow img {
     filter: drop-shadow(-6px 7px 0 var(--black));
   }
   .shout {
-    bottom: 1.5%;
-    right: -11%;
+    bottom: 1%;
+    right: -22%;
     font-size: 5vw;
   }
-  .shout > span {
-    padding: 6px 11px;
+  .caption {
+    bottom: max(30%, 89px);
+    right: 0;
+    font-size: 5vw;
+  }
+  .flow .caption {
+    bottom: max(10%, 29px);
+    right: -13%;
+  }
+  .shout > span, .caption > span {
+    padding: 6px 10px;
     gap: 6px;
   }
-  .shout .icon {
+  .panel .icon {
     width: 14px;
+  }
+  .pager {
+    bottom: 9%;
+  }
+  .pager button {
+    width: 44px;
+    height: 38px;
+  }
+  .pager span {
+    padding: 0 7px;
+    font-size: 14px;
+  }
+  .pager b {
+    font-size: 20px;
   }
   .hero-copy {
     padding-bottom: 0;
@@ -1298,7 +1480,6 @@ html[lang='zh-CN'] .role span:empty {
   color: white;
 }
 #export-bib {
-  margin-left: auto;
   font: 700 14px/1.3 var(--sans);
   text-transform: none;
   letter-spacing: 0;
@@ -1348,7 +1529,7 @@ html[lang='zh-CN'] .scholar-link {
     column-gap: 10px;
   }
   #publications .filters button {
-    font-size: 14px;
+    font-size: clamp(13px, 3.5vw, 14px);
   }
   #publications .filters label {
     padding: 8px 10px;
@@ -1376,11 +1557,12 @@ html[lang='zh-CN'] .scholar-link {
 @media (max-width: 425px) {
   #publications .filters > div:first-child {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 8px;
+    grid-template-columns: 1.16fr 0.84fr;
+    gap: 6px 8px;
   }
   #publications .filters button {
     justify-self: start;
+    text-align: left;
   }
   #publications .results-bar {
     flex-wrap: wrap;
@@ -1406,4 +1588,236 @@ html[lang='zh-CN'] .scholar-link {
   #publications #year {
     padding-inline: 6px;
   }
+}
+
+/* Small editorial details */
+.reading {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.actions .orcid {
+  min-height: 42px;
+}
+#research [data-topic] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: var(--accent);
+  font: var(--label);
+  font-size: 17px;
+  text-transform: uppercase;
+}
+html[lang='zh-CN'] #research [data-topic] {
+  font: 700 14px/1.35 var(--sans);
+}
+[data-topic]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+[data-topic] .icon, .event .icon {
+  stroke-width: 3;
+  transition: translate 0.2s;
+}
+.disciplines article:is(:hover, :focus-within) h3, .event a:hover {
+  color: var(--accent);
+}
+.disciplines article:hover .icon, .event a:hover .icon {
+  translate: 5px;
+}
+.event .icon {
+  color: var(--accent);
+  margin-inline-start: 5px;
+}
+#show-motion, #export-bib, #reset-papers, #compact, .filters button {
+  min-height: 36px;
+}
+#show-motion .icon {
+  transition: transform 0.2s;
+}
+#show-motion:hover .icon {
+  transform: scale(1.15);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .disciplines article:first-child:hover .sketch path:first-child,
+  .disciplines article:nth-child(2):hover .sketch path:nth-child(3) {
+    stroke-dasharray: 135;
+    animation: trace-line 0.42s ease-out;
+  }
+  .disciplines article:last-child:hover .sketch circle {
+    translate: 6px;
+  }
+  .sketch circle {
+    transition: translate 0.23s;
+  }
+}
+@keyframes trace-line {
+  from { stroke-dashoffset: 135; }
+}
+#publications:focus {
+  outline: none;
+}
+#compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-weight: 700;
+  padding-inline: 10px;
+}
+#compact[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#compact:hover .icon {
+  color: var(--red);
+}
+#export-bib {
+  margin-left: 0;
+}
+.papers.compact .paper {
+  display: block;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+.papers.compact .cover {
+  display: none;
+}
+.compact .paper h3 {
+  font-size: clamp(17px, 1.35vw, 21px);
+  margin: 6px 0;
+}
+.compact .paperlinks, .compact .authors {
+  margin-top: 7px;
+}
+@media (min-width: 960px) {
+  .compact .paperbody {
+    display: grid;
+    grid-template-columns: 1fr 30%;
+    align-items: center;
+    column-gap: 4%;
+  }
+  .compact .paperlinks {
+    grid-row: 1/4;
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+  .compact .venue { grid-column: 1; }
+}
+@media (max-width: 1190px) {
+  .actions {
+    gap: 19px;
+  }
+  .actions .orcid {
+    gap: 5px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1050px), (max-width: 470px) {
+  .actions {
+    gap: 14px;
+  }
+  .actions .btn {
+    gap: 7px;
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+  .actions .orcid {
+    font-size: 15px;
+  }
+  .actions .orcid .icon {
+    display: none;
+  }
+  .actions .orcid > svg:first-child {
+    width: 17px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1050px) {
+  .hero-art {
+    --center: 49%;
+  }
+  .sprint {
+    --size: 85%;
+  }
+  .caption {
+    bottom: max(26%, 121px);
+    right: 6%;
+  }
+  .flow .caption {
+    right: 0;
+  }
+  .shout {
+    right: -4%;
+  }
+  .s3 {
+    right: 9%;
+    bottom: 40%;
+  }
+}
+@media (max-width: 800px) {
+  #search, #question {
+    font-size: 16px;
+  }
+  .paperlinks > * {
+    min-height: 36px;
+  }
+}
+@media (max-width: 720px) {
+  #try-motion {
+    margin: 2px 0;
+    min-height: 32px;
+  }
+  #research [data-topic] {
+    margin-top: 6px;
+  }
+  .disciplines article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .disciplines .sketch {
+    align-self: center;
+  }
+}
+@media (max-width: 540px) {
+  #compact {
+    padding-inline: 8px;
+  }
+  #compact span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .results-bar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  #reset-papers {
+    order: 3;
+    text-align: left;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 369px) {
+  .actions {
+    gap: 12px;
+  }
+  .actions .btn {
+    padding-inline: 13px;
+  }
+  .actions .orcid > svg:first-child {
+    display: none;
+  }
+  .shout { right: -17%; }
 }

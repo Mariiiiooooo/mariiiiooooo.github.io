@@ -16,9 +16,10 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/site.css?v=mobile-covers-1" />
-    <script defer src="assets/js/site.js"></script>
-    <script defer src="assets/js/motion.js"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=folio-1" />
+    <script defer src="assets/js/site.js?v=folio-1"></script>
+    <link rel="stylesheet" href="assets/css/motion.css?v=folio-1" />
+    <script defer src="assets/js/motion.js?v=folio-1"></script>
   </head>
   <body id="home">
     <svg
@@ -89,6 +90,7 @@
           </button>
         </div>
       </div>
+      <div class="reading" aria-hidden="true"></div>
     </header>
     <main>
       <section id="about" class="hero" aria-labelledby="name" tabindex="-1">
@@ -103,11 +105,12 @@
                 <span data-zh="哈尔滨工业大学（深圳）">Biomedical Engineering</span
                 ><span data-zh="">Harbin Institute of Technology, Shenzhen</span>
               </p>
-              <p
-                data-zh="我研究计算机如何理解人体运动，从关节的细微变化中判断一个动作何时结束，下一个动作何时开始。"
-              >
-                I study how computers understand human motion, from the way our joints move to the moment
-                one action becomes another.
+              <button id="try-motion" aria-haspopup="dialog" aria-controls="viewer">
+                <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-play" /></svg>
+                <span data-zh="从走到跑，分界在哪一帧？">When does a walk become a run?</span>
+              </button>
+              <p data-zh="我研究如何让计算机跟踪关节的运动，判断一个动作何时结束，下一个动作何时开始。">
+                I study how computers track our joints to tell where one action ends and the next begins.
               </p>
             </div>
             <div class="actions">
@@ -115,6 +118,14 @@
                 ><span data-zh="浏览论文">Publications</span
                 ><svg class="icon" aria-hidden="true" width="17" height="17"><use href="#i-down" /></svg
               ></a>
+              <a class="orcid scholar" href="https://scholar.google.com/citations?user=h2tBn5EAAAAJ"
+                target="_blank" rel="noopener" aria-label="Google Scholar" data-label-zh="谷歌学术">
+                <svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="m12 2 12 6.6-12 6.6L0 8.6zM5 13l7 3.9 7-3.9v5.5Q12 24 5 18.5zM22 10h1v7h-1z" />
+                </svg>
+                <span data-zh="谷歌学术">Scholar</span>
+                <svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-out" /></svg>
+              </a>
               <a
                 class="orcid"
                 href="https://orcid.org/0009-0008-8781-2306"
@@ -136,7 +147,7 @@
               </a>
             </div>
           </div>
-          <div class="hero-art">
+          <div class="hero-art" role="group" aria-label="Illustrations and featured projects" data-label-zh="插画与代表作">
             <div class="impact" aria-hidden="true">
               <svg viewBox="0 0 900 700" preserveAspectRatio="none" width="100%" height="100%">
                 <defs>
@@ -183,15 +194,17 @@
             </div>
             <a
               href="#assistant"
-              class="baobao"
+              class="panel baobao"
               aria-label="Ask Baobao about my research"
               data-label-zh="问包包关于我的研究"
             >
               <img
-                src="assets/images/baobao.webp"
+                src="assets/images/hero-leap.webp"
+                srcset="assets/images/hero-leap-sm.webp 660w, assets/images/hero-leap.webp 1160w"
+                sizes="(max-width: 720px) 60vw, (max-width: 1500px) 38vw, 570px"
                 fetchpriority="high"
-                width="1254"
-                height="1254"
+                width="1160"
+                height="1160"
                 alt="Baobao, my white lop-eared rabbit"
                 data-alt-zh="我的小垂耳兔包包"
               />
@@ -202,6 +215,36 @@
                     <use href="#i-out" /></svg></span
               ></span>
             </a>
+            <a href="spectral-scalpel.html" class="panel sprint" hidden
+              aria-label="Spectral Scalpel, action segmentation, CVPR 2026"
+              data-label-zh="Spectral Scalpel，动作分割，CVPR 2026">
+              <img src="assets/images/hero-sprint.webp" width="1160" height="1160" loading="lazy" decoding="async"
+                alt="A sprinter at full stride" data-alt-zh="正在冲刺的短跑运动员" />
+              <span class="caption">
+                <small>CVPR 2026</small>
+                <span>Spectral Scalpel <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-out" /></svg></span>
+              </span>
+            </a>
+            <a href="physflownet.html" class="panel flow" hidden
+              aria-label="PhysFlowNet, underwater vision, ECCV 2026"
+              data-label-zh="PhysFlowNet，水下视觉，ECCV 2026">
+              <img src="assets/images/hero-flow.webp" width="1160" height="1160" loading="lazy" decoding="async"
+                alt="A red-crowned koi swimming forward" data-alt-zh="向前游动的丹顶锦鲤" />
+              <span class="caption">
+                <small>ECCV 2026</small>
+                <span>PhysFlowNet <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-out" /></svg></span>
+              </span>
+            </a>
+            <div class="pager" hidden>
+              <button type="button" aria-label="Previous illustration" data-label-zh="上一幅插画">
+                <svg class="icon" aria-hidden="true" width="22" height="22"><use href="#i-next" /></svg>
+              </button>
+              <span aria-hidden="true"><b>01</b><i></i>03</span>
+              <button type="button" aria-label="Next illustration" data-label-zh="下一幅插画">
+                <svg class="icon" aria-hidden="true" width="22" height="22"><use href="#i-next" /></svg>
+              </button>
+            </div>
+            <span class="sr-only" role="status" aria-atomic="true" id="panel-status"></span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
@@ -238,6 +281,9 @@
               <p data-zh="跟踪关节随时间的变化，在连续动作中找出分界。">
                 Tracking joint positions to find boundaries between actions in long sequences.
               </p>
+              <a href="#publications" data-topic="motion">
+                <span data-zh="2 篇论文">2 papers</span><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-next" /></svg>
+              </a>
             </div>
           </article>
           <article>
@@ -259,6 +305,9 @@
               <p data-zh="借助几何、频率和物理规律，在复杂环境下识别物体。">
                 Using geometry, frequency and physics to recognize objects in challenging conditions.
               </p>
+              <a href="#publications" data-topic="vision">
+                <span data-zh="5 篇论文">5 papers</span><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-next" /></svg>
+              </a>
             </div>
           </article>
           <article>
@@ -279,11 +328,14 @@
               <p data-zh="将视觉和其他信号结合起来，理解人的行为与互动。">
                 Combining visual cues with other signals to understand how people interact.
               </p>
+              <a href="#publications" data-topic="behavior">
+                <span data-zh="2 篇论文">2 papers</span><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-next" /></svg>
+              </a>
             </div>
           </article>
         </div>
       </section>
-      <section class="wrap block" id="publications">
+      <section class="wrap block" id="publications" tabindex="-1">
         <div class="head">
           <i class="slashes" aria-hidden="true"></i>
           <h2 data-zh="论文列表">Publications</h2>
@@ -328,6 +380,12 @@
         <div class="results-bar">
           <span role="status" aria-live="polite" id="matches">9 publications</span>
           <button id="reset-papers" data-zh="清除筛选" hidden>Clear filters</button>
+          <button id="compact" aria-pressed="false" aria-label="Compact list" data-label-zh="紧凑列表">
+            <svg width="20" height="20" class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" />
+            </svg>
+            <span data-zh="紧凑列表">Compact</span>
+          </button>
           <button id="export-bib">
             <span data-zh="导出 BibTeX">Export BibTeX</span
             ><svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-down" /></svg>
@@ -860,7 +918,7 @@
             <div class="event">
               <time>2026</time>
               <div>
-                <strong>ECCV · PhysFlowNet</strong>
+                <strong><a href="physflownet.html">ECCV · PhysFlowNet <svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-next" /></svg></a></strong>
                 <p data-zh="水下目标检测方向第一作者论文。">
                   First author, underwater object detection.
                 </p>
@@ -869,7 +927,7 @@
             <div class="event">
               <time>2026</time>
               <div>
-                <strong>CVPR · Spectral Scalpel</strong>
+                <strong><a href="spectral-scalpel.html">CVPR · Spectral Scalpel <svg class="icon" aria-hidden="true" width="15" height="15"><use href="#i-next" /></svg></a></strong>
                 <p data-zh="基于骨架的时序动作分割方向合作论文。">
                   Co-author, skeleton-based action segmentation.
                 </p>
@@ -884,7 +942,7 @@
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar/guide-still.webp" />
               <img
-                src="assets/avatar/guide.webp"
+                src="assets/avatar/guide.webp" loading="lazy"
                 width="120"
                 height="130"
                 alt="Baobao"
@@ -940,27 +998,34 @@
       <pre id="bib" lang="en"></pre>
       <button class="btn primary" id="copy" aria-live="polite">Copy BibTeX</button>
     </dialog>
-    <dialog id="viewer" aria-labelledby="demo-title">
+    <dialog id="viewer" aria-labelledby="demo-title" aria-describedby="demo-help">
       <button class="close" aria-label="Close" data-label-zh="关闭">
         <svg class="icon" aria-hidden="true" width="24" height="24"><use href="#i-x" /></svg>
       </button>
-      <h2 id="demo-title" data-zh="骨架动作演示">Motion demo</h2>
-      <p data-zh="拖动时间轴，观察行走、放慢脚步和抬臂时的关节变化。这段动作由程序模拟生成。">
-        Drag the timeline to follow a simulated skeleton as it walks, slows down and raises its arms.
+      <h2 id="demo-title" data-zh="动作分割演示">Motion demo</h2>
+      <p id="demo-help" data-zh="这段模拟动作分成三段。点击动作名称跳到起始帧，拖动时间轴，比较分界前后的姿态。">
+        This simulated sequence has three actions. Select one to jump to its first frame, then scrub
+        back and forth to see what changes at the boundary.
       </p>
-      <div class="visual-top"><span id="phase"></span><span id="frame"></span></div>
-      <canvas id="motion" aria-label="Synthetic skeleton motion" data-label-zh="模拟的骨架动作"></canvas>
+      <div class="motion-strip">
+        <div class="visual-top"><span id="phase"></span><span id="frame"></span></div>
+        <canvas id="motion" role="img" aria-label="Side view of the current pose in red, with nearby frames in gray." data-label-zh="侧面骨架，红色区域为当前帧，灰色为相邻帧。"></canvas>
+      </div>
       <div class="scrubber">
-        <button id="play" aria-label="Pause or play" data-label-zh="暂停或播放">Ⅱ</button>
-        <input
-          id="seek"
-          type="range"
-          min="0"
-          max="239"
-          value="0"
-          aria-label="Frame"
-          data-label-zh="帧"
-        />
+        <button id="play" aria-label="Play" aria-controls="motion">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path class="pause-mark" d="M4 2h4v16H4zM12 2h4v16h-4z" />
+            <path class="play-mark" d="M4 2l14 8-14 8z" />
+          </svg>
+        </button>
+        <div class="motion-track">
+          <input id="seek" type="range" min="0" max="239" value="0" aria-label="Frame" data-label-zh="帧" />
+          <div class="segments" role="group" aria-label="Jump to action" data-label-zh="跳转到动作">
+            <button data-start="0"><span data-zh="行走">Walk</span><small>000</small></button>
+            <button data-start="96"><span data-zh="跑步">Run</span><small>096</small></button>
+            <button data-start="168"><span data-zh="抬臂">Reach</span><small>168</small></button>
+          </div>
+        </div>
       </div>
     </dialog>
   </body>

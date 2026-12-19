@@ -36,7 +36,21 @@
     $('#lang').setAttribute('aria-label', zh ? 'Switch to English' : '切换为中文');
     $('#search').placeholder = zh ? '搜索论文' : 'Search papers';
     $('#question').placeholder = zh ? '想了解哪篇论文？' : 'Ask about a paper…';
+    for (const link of $$('[data-topic]')) {
+      const name = link.closest('article').querySelector('h3').textContent;
+      const count = papers.filter((paper) => paper.dataset.category === link.dataset.topic).length;
+      const label = zh ? count + ' 篇论文' : count + (count === 1 ? ' paper' : ' papers');
+      link.querySelector('span').textContent = label;
+      link.setAttribute('aria-label', name + ' · ' + label);
+    }
+    for (const paper of papers) {
+      for (const item of paper.querySelectorAll('.paperlinks > *')) {
+        const text = item.querySelector('span')?.textContent || plain(item);
+        item.setAttribute('aria-label', text + ' · ' + paper.dataset.short);
+      }
+    }
     respond(answerKey);
+    announcePanel();
     filtering();
   }
   $('#lang').onclick = () => {
@@ -75,8 +89,76 @@
   document.addEventListener('focusin', (e) => {
     if (!e.target.closest('header')) showMenu(false);
   });
+  // The reader controls the pace. Keep the previous panel visible until the next image is ready.
+  const art = $('.hero-art');
+  const panels = [...art.querySelectorAll('.panel')];
+  const pager = art.querySelector('.pager');
+  const [prev, next] = pager.querySelectorAll('button');
+  let current = 0;
+  let requested = 0;
+  let requestId = 0;
+  function announcePanel() {
+    $('#panel-status').textContent = (current + 1) + ' / ' + panels.length + ' · ' +
+      panels[current].getAttribute('aria-label');
+  }
+  async function step(direction) {
+    const id = ++requestId;
+    requested = (requested + direction + panels.length) % panels.length;
+    const target = panels[requested];
+    const img = target.querySelector('img');
+    img.loading = 'eager';
+    pager.classList.add('waiting');
+    try {
+      await img.decode();
+    } catch {
+      // The project link remains useful even if the image is unavailable.
+    }
+    if (requestId !== id) return;
+    pager.classList.remove('waiting');
+    if (current === requested) return;
+    const refocus = panels[current] === document.activeElement;
+    panels[current].hidden = true;
+    current = requested;
+    target.hidden = false;
+    target.classList.add('cut-in');
+    if (refocus) target.focus({ preventScroll: true });
+    pager.querySelector('b').textContent = String(current + 1).padStart(2, '0');
+    announcePanel();
+  }
+  pager.hidden = false;
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  art.addEventListener('keydown', (e) => {
+    if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  let start;
+  let swiped = false;
+  art.addEventListener('touchstart', (e) => {
+    swiped = false;
+    start = e.touches.length === 1 && !pager.contains(e.target) ? e.touches[0] : null;
+  }, { passive: true });
+  art.addEventListener('touchend', (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, 1.6 * Math.abs(dy))) {
+      swiped = true;
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+  art.addEventListener('click', (e) => {
+    if (swiped && e.detail && e.target.closest('.panel')) e.preventDefault();
+    swiped = false;
+  });
   const nav = $$('#menu a').map((link) => ({ link, section: $(link.hash) }));
+  let activeSection = nav[0];
+  const reading = $('.reading');
   function markSection() {
+    const fraction = Math.min(1, Math.max(0, scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+    reading.style.transform = 'scaleX(' + fraction + ')';
     let selected =
       nav.filter(({ section }) => section.getBoundingClientRect().top < innerHeight * 0.28).pop() ||
       nav[0];
@@ -86,13 +168,14 @@
       const top = target?.section.getBoundingClientRect().top;
       selected = top >= $('header').offsetHeight - 2 && top < innerHeight ? target : nav[nav.length - 1];
     }
-    for (const item of nav) {
-      if (item === selected) item.link.setAttribute('aria-current', 'location');
-      else item.link.removeAttribute('aria-current');
-    }
+    if (activeSection === selected) return;
+    activeSection.link.removeAttribute('aria-current');
+    selected.link.setAttribute('aria-current', 'location');
+    activeSection = selected;
   }
   addEventListener('scroll', markSection, { passive: true });
   addEventListener('hashchange', markSection);
+  new ResizeObserver(markSection).observe(document.body);
   addEventListener('resize', markSection);
   $$('dialog').forEach((dialog) => {
     dialog.querySelector('.close').onclick = () => dialog.close();
@@ -128,6 +211,7 @@
       const d = p.dataset;
       const terms = [
         d.keywords,
+        plain(p.querySelector('.authors')).startsWith('Xueting Liu,') ? 'first author 第一作者 一作' : '',
         d.short,
         d.doi,
         d.year,
@@ -173,12 +257,32 @@
   $$('[data-filter]').forEach((b) => (b.onclick = () => chooseFilter(b.dataset.filter)));
   $('#search').oninput = filtering;
   $('#year').onchange = filtering;
-  $('#reset-papers').onclick = () => {
+  const compact = $('#compact');
+  compact.onclick = () => {
+    const active = $('.papers').classList.toggle('compact');
+    compact.setAttribute('aria-pressed', String(active));
+  };
+  function showTopic(topic) {
     $('#year').value = 'all';
     $('#search').value = '';
-    chooseFilter('all');
+    chooseFilter(topic);
+  }
+  $('#reset-papers').onclick = () => {
+    showTopic('all');
     $('[data-filter="all"]').focus({ preventScroll: true });
   };
+  $$('[data-topic]').forEach((link) => {
+    link.onclick = () => showTopic(link.dataset.topic);
+  });
+  $('.actions .primary').onclick = () => showTopic('all');
+  function revealPaper() {
+    const target = papers.find((p) => '#' + p.id === location.hash);
+    if (target?.hidden) {
+      showTopic('all');
+      target.scrollIntoView();
+    }
+  }
+  addEventListener('hashchange', revealPaper);
   function citation(paper) {
     const { venue, year, key, pages, doi } = paper.dataset;
     const authors = plain(paper.querySelector('.authors'))
@@ -323,8 +427,16 @@
       a.href = '#' + paper.id;
       a.textContent = zh ? '查看论文 ↑' : 'View publication ↑';
       a.onclick = () => {
-        if (paper.hidden) $('#reset-papers').click();
+        if (paper.hidden) showTopic('all');
       };
+      el.append(' ', a);
+    } else if (k === 'cvpr' || k === 'underwater' || k === 'motion') {
+      const a = document.createElement('a');
+      a.href = k === 'motion' ? '#research' : '#publications';
+      a.textContent = k === 'motion'
+        ? (zh ? '浏览研究方向 ↑' : 'Explore research ↑')
+        : (zh ? '查看相关论文 ↑' : 'See related papers ↑');
+      if (k !== 'motion') a.onclick = () => showTopic(k === 'cvpr' ? 'motion' : 'vision');
       el.append(' ', a);
     }
   }
@@ -358,5 +470,6 @@
   };
   setTheme(root.dataset.theme === 'dark');
   setLanguage();
+  revealPaper();
   markSection();
 })();
