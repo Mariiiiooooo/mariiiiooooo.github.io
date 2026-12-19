@@ -8,6 +8,10 @@ Open `index.html` to browse the site locally in English or Chinese. The motion d
 
 Use the arrows or swipe the opening illustration to explore Baobao, Spectral Scalpel and PhysFlowNet. The question about walking and running opens a simulated 240-frame sequence. Select an action or scrub the timeline to compare adjacent poses.
 
+The opening illustrations are animated in the browser by [hero-motion.js](assets/js/hero-motion.js). The pause button applies to all three. Playback stops offscreen and while a dialog is open. With reduced motion enabled, each panel opens as a still until you press play.
+
+The drawings double as textures for the animation. Their placement matters because the eyelids, joints and fins use coordinates in the original 1160 × 1160 illustrations.
+
 The fonts Anton, Barlow Condensed and DM Sans are distributed with their licenses in [assets/fonts](assets/fonts/).
 
 ## Publications

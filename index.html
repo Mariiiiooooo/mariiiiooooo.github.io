@@ -16,10 +16,11 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/site.css?v=folio-1" />
+    <link rel="stylesheet" href="assets/css/site.css?v=ink-2" />
     <script defer src="assets/js/site.js?v=folio-1"></script>
     <link rel="stylesheet" href="assets/css/motion.css?v=folio-1" />
     <script defer src="assets/js/motion.js?v=folio-1"></script>
+    <script defer src="assets/js/hero-motion.js?v=ink-2"></script>
   </head>
   <body id="home">
     <svg
@@ -198,16 +199,18 @@
               aria-label="Ask Baobao about my research"
               data-label-zh="问包包关于我的研究"
             >
-              <img
-                src="assets/images/hero-leap.webp"
-                srcset="assets/images/hero-leap-sm.webp 660w, assets/images/hero-leap.webp 1160w"
-                sizes="(max-width: 720px) 60vw, (max-width: 1500px) 38vw, 570px"
-                fetchpriority="high"
-                width="1160"
-                height="1160"
-                alt="Baobao, my white lop-eared rabbit"
-                data-alt-zh="我的小垂耳兔包包"
-              />
+              <span class="ink">
+                <img
+                  src="assets/images/hero-leap.webp"
+                  srcset="assets/images/hero-leap-sm.webp 660w, assets/images/hero-leap.webp 1160w"
+                  sizes="(max-width: 720px) 60vw, (max-width: 1500px) 38vw, 570px"
+                  fetchpriority="high"
+                  width="1160"
+                  height="1160"
+                  alt="Baobao, my white lop-eared rabbit"
+                  data-alt-zh="我的小垂耳兔包包"
+                />
+              </span>
               <span class="shout"
                 ><span
                   ><span data-zh="问问包包">Ask Baobao!</span
@@ -218,8 +221,10 @@
             <a href="spectral-scalpel.html" class="panel sprint" hidden
               aria-label="Spectral Scalpel, action segmentation, CVPR 2026"
               data-label-zh="Spectral Scalpel，动作分割，CVPR 2026">
-              <img src="assets/images/hero-sprint.webp" width="1160" height="1160" loading="lazy" decoding="async"
-                alt="A sprinter at full stride" data-alt-zh="正在冲刺的短跑运动员" />
+              <span class="ink">
+                <img src="assets/images/hero-sprint.webp" width="1160" height="1160" loading="lazy" decoding="async"
+                  alt="A sprinter at full stride" data-alt-zh="正在冲刺的短跑运动员" />
+              </span>
               <span class="caption">
                 <small>CVPR 2026</small>
                 <span>Spectral Scalpel <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-out" /></svg></span>
@@ -228,8 +233,10 @@
             <a href="physflownet.html" class="panel flow" hidden
               aria-label="PhysFlowNet, underwater vision, ECCV 2026"
               data-label-zh="PhysFlowNet，水下视觉，ECCV 2026">
-              <img src="assets/images/hero-flow.webp" width="1160" height="1160" loading="lazy" decoding="async"
-                alt="A red-crowned koi swimming forward" data-alt-zh="向前游动的丹顶锦鲤" />
+              <span class="ink">
+                <img src="assets/images/hero-flow.webp" width="1160" height="1160" loading="lazy" decoding="async"
+                  alt="A red-crowned koi swimming forward" data-alt-zh="向前游动的丹顶锦鲤" />
+              </span>
               <span class="caption">
                 <small>ECCV 2026</small>
                 <span>PhysFlowNet <svg class="icon" aria-hidden="true" width="18" height="18"><use href="#i-out" /></svg></span>
@@ -242,6 +249,20 @@
               <span aria-hidden="true"><b>01</b><i></i>03</span>
               <button type="button" aria-label="Next illustration" data-label-zh="下一幅插画">
                 <svg class="icon" aria-hidden="true" width="22" height="22"><use href="#i-next" /></svg>
+              </button>
+              <button id="toggle-art" type="button" hidden>
+                <span class="pause-art">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2h4v14H3zM11 2h4v14h-4z" />
+                  </svg>
+                  <span class="sr-only" data-zh="暂停插画动画">Pause animation</span>
+                </span>
+                <span class="play-art">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                    <path d="M3 1l13 8-13 8z" />
+                  </svg>
+                  <span class="sr-only" data-zh="播放插画动画">Play animation</span>
+                </span>
               </button>
             </div>
             <span class="sr-only" role="status" aria-atomic="true" id="panel-status"></span>

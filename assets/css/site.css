@@ -236,18 +236,49 @@ h1 .star {
 .flow {
   --size: min(74%, 79cqh, 595px);
 }
-.panel img {
+.ink {
+  display: block;
+  position: relative;
+}
+.ink img, .ink canvas {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
+  pointer-events: none;
+}
+.ink canvas {
+  position: absolute;
+  inset: 0;
+}
+.ink .has-ink {
+  opacity: 0;
+}
+#toggle-art {
+  background: var(--black);
+  color: white;
+  width: 42px;
+}
+#toggle-art:hover, #toggle-art:focus-visible {
+  color: #ff415d;
+}
+#toggle-art > span {
+  display: grid;
+  place-items: center;
+  transform: skew(12deg);
+}
+#toggle-art[data-paused="true"] .pause-art,
+#toggle-art[data-paused="false"] .play-art {
+  display: none;
+}
+.panel .ink {
   -webkit-user-drag: none;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   filter: drop-shadow(-10px 11px 0 var(--black));
 }
-.baobao img {
+.baobao .ink {
   transform: rotate(4deg);
 }
-.sprint img {
+.sprint .ink {
   filter: drop-shadow(3px -2px 0 white) drop-shadow(-10px 11px 0 var(--black));
 }
 .caption,
@@ -338,7 +369,7 @@ h1 .star {
 .pager button:first-child .icon {
   transform: skew(12deg) rotate(180deg);
 }
-.pager span {
+.pager > span {
   display: flex;
   align-items: baseline;
   font: var(--label);
@@ -372,8 +403,8 @@ h1 .star {
     color: white;
     background: #e50024;
   }
-  .panel:hover img {
-    transform: translate(-1.4%, 2%) rotate(0deg) scale(1.035);
+  .panel:hover .ink {
+    transform: translate(-0.8%, 0.6%) rotate(0deg) scale(1.018);
   }
   .panel:hover :is(.shout, .caption) {
     transform: rotate(-3deg) scale(1.05);
@@ -395,7 +426,7 @@ h1 .star {
   68% { scale: 1.14; rotate: 7deg; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cut-in img {
+  .cut-in .ink {
     animation: ink-cut 0.27s cubic-bezier(0.25, 0.8, 0.28, 1) both;
   }
   .cut-in :is(.shout, .caption),
@@ -1191,7 +1222,7 @@ html[lang='zh-CN'] .role span:empty {
   .sprint {
     --size: 80%;
   }
-  .baobao img, .flow img {
+  .baobao .ink, .flow .ink {
     filter: drop-shadow(-6px 7px 0 var(--black));
   }
   .shout {
@@ -1222,7 +1253,7 @@ html[lang='zh-CN'] .role span:empty {
     width: 44px;
     height: 38px;
   }
-  .pager span {
+  .pager > span {
     padding: 0 7px;
     font-size: 14px;
   }
